@@ -2,6 +2,8 @@
 
 After every change, run `bun run format`, `bun run lint`, and `bun run check` from `web/`. All three must pass before marking the work complete.
 
+For frontend behavior changes, run Jest unit tests. For React component changes, also run Cypress Component Testing. For HTTP behavior changes, run Supertest integration tests against the frontend server. Add or update tests when existing coverage misses the changed behavior. Report the commands and results; required tests must pass before completion.
+
 <!-- intent-skills:start -->
 ## Skill Loading
 
