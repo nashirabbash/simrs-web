@@ -1,0 +1,55 @@
+{
+  "name": "web",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "scripts": {
+    "dev": "rsbuild dev --port 3000",
+    "generate-routes": "rsbuild build",
+    "build": "rsbuild build",
+    "start": "srvx --prod -s ../client dist/server/index.js",
+    "preview": "rsbuild preview",
+    "lint": "eslint .",
+    "format": "prettier --write src '*.{js,ts}' package.json tsconfig.json",
+    "check": "prettier --check src '*.{js,ts}' package.json tsconfig.json"
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "^2.15.0",
+    "@tanstack/react-devtools": "0.10.15",
+    "@tanstack/react-form": "^1.33.5",
+    "@tanstack/react-query": "^5.108.1",
+    "@tanstack/react-router": "1.170.46",
+    "@tanstack/react-router-devtools": "1.167.4",
+    "@tanstack/react-start": "1.169.7",
+    "axios": "^1.21.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-redux": "^9.3.1",
+    "srvx": "^0.12.7",
+    "tailwindcss": "^4.1.18",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@rsbuild/core": "^2.1.13",
+    "@rsbuild/plugin-react": "^2.1.0",
+    "@rsbuild/plugin-tailwindcss": "^2.0.3",
+    "@tanstack/eslint-config": "0.5.0",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "cypress": "^16.3.0",
+    "eslint": "^9.20.0",
+    "jest": "^30.5.2",
+    "prettier": "^3.8.1",
+    "supertest": "^7.3.2",
+    "typescript": "^6.0.2",
+    "typescript-eslint": "8.73.0"
+  },
+  "intent": {
+    "skills": [
+      "*"
+    ]
+  }
+}
