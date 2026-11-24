@@ -692,46 +692,99 @@
       ]
     },
     {
-      "id": "10-final-review",
+      "id": "10-mobile-pwa-technician-workflows",
+      "title": "Mobile PWA and technician workflows",
+      "sources": [
+        {
+          "title": "SIMRS README",
+          "url": "https://github.com/nashirabbash/simrs/blob/main/README.md"
+        }
+      ],
+      "items": [
+        {
+          "id": "10-01-mobile-pwa-field-tasks",
+          "text": "Phone workflows prioritize the confirmed field tasks for clinicians and technicians, without assuming unverified roles or requirements.",
+          "status": "todo"
+        },
+        {
+          "id": "10-02-mobile-pwa-qr-lookup",
+          "text": "Mobile QR lookup is reachable and understandable; when camera access is unavailable or denied, a manual equipment lookup remains available where supported.",
+          "status": "todo"
+        },
+        {
+          "id": "10-03-mobile-pwa-offline-status",
+          "text": "Offline status is clear, and cached equipment details show enough context to avoid presenting stale data as current.",
+          "status": "todo"
+        },
+        {
+          "id": "10-04-mobile-pwa-queued-issue-reports",
+          "text": "An issue report created offline is preserved, visibly queued, and synchronized when connectivity returns.",
+          "status": "todo"
+        },
+        {
+          "id": "10-05-mobile-pwa-sync-recovery",
+          "text": "Sync progress, success, failure, retry, duplicate prevention, and conflict handling are clear; a temporary network loss does not silently discard entered information.",
+          "status": "todo"
+        },
+        {
+          "id": "10-06-mobile-pwa-technician-work",
+          "text": "Technician assignments, repair progress, vendor service evidence, and maintenance/calibration tasks use concise mobile flows and show their relevant states.",
+          "status": "todo"
+        },
+        {
+          "id": "10-07-mobile-pwa-accessible-mobile-controls",
+          "text": "Mobile controls support touch and assistive technologies; essential actions do not depend on hover or gesture alone.",
+          "status": "todo"
+        },
+        {
+          "id": "10-08-mobile-pwa-phone-and-desktop-review",
+          "text": "Phone field workflows and desktop inventory/admin workflows are each reviewed at their relevant viewport sizes.",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "11-final-review",
       "title": "Final review",
       "sources": [],
       "items": [
         {
-          "id": "10-01-every-applicable-section-above-has-been-reviewed",
+          "id": "11-01-every-applicable-section-above-has-been-reviewed",
           "text": "Every applicable section above has been reviewed; N/A items include a reason.",
           "status": "todo"
         },
         {
-          "id": "10-02-the-most-important-task-can-be-completed-without",
+          "id": "11-02-the-most-important-task-can-be-completed-without",
           "text": "The most important task can be completed without instructions from a designer.",
           "status": "todo"
         },
         {
-          "id": "10-03-the-screen-has-been-checked-for-loading-empty-er",
+          "id": "11-03-the-screen-has-been-checked-for-loading-empty-er",
           "text": "The screen has been checked for loading, empty, error, success, disabled, and destructive states.",
           "status": "todo"
         },
         {
-          "id": "10-04-accessibility-enlarged-text-contrast-keyboard-fo",
+          "id": "11-04-accessibility-enlarged-text-contrast-keyboard-fo",
           "text": "Accessibility, enlarged text, contrast, keyboard/focus, and assistive-technology behavior have been reviewed.",
           "status": "todo"
         },
         {
-          "id": "10-05-the-experience-has-been-reviewed-on-all-supporte",
+          "id": "11-05-the-experience-has-been-reviewed-on-all-supporte",
           "text": "The experience has been reviewed on all supported screen sizes, appearances, and input methods.",
           "status": "todo"
         },
         {
-          "id": "10-06-the-design-uses-platform-specific-recommendation",
+          "id": "11-06-the-design-uses-platform-specific-recommendation",
           "text": "The design uses platform-specific recommendations only for platforms the product actually supports.",
           "status": "todo"
         },
         {
-          "id": "10-07-open-issues-and-deliberate-exceptions-are-record",
+          "id": "11-07-open-issues-and-deliberate-exceptions-are-record",
           "text": "Open issues and deliberate exceptions are recorded with an owner or follow-up.",
           "status": "todo"
         }
       ]
     }
-  ]
+  ],
+  "product_context": "SIMRS is a responsive web app and PWA with phone workflows for QR lookup, offline issue reporting, and technician work/vendor tracking, as described in the SIMRS root README."
 }
