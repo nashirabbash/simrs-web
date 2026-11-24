@@ -151,7 +151,20 @@ For each checked platform:
 - [ ] Multitasking, interruptions, device state, and handoff between contexts are considered.
 - [ ] The feature is tested on the smallest and largest supported layouts and with the primary input method.
 
-## 10. Final review
+## 10. Mobile PWA and technician workflows
+
+Source: [SIMRS README](https://github.com/nashirabbash/simrs/blob/main/README.md)
+
+- [ ] Phone workflows prioritize the confirmed field tasks for clinicians and technicians, without assuming unverified roles or requirements.
+- [ ] Mobile QR lookup is reachable and understandable; when camera access is unavailable or denied, a manual equipment lookup remains available where supported.
+- [ ] Offline status is clear, and cached equipment details show enough context to avoid presenting stale data as current.
+- [ ] An issue report created offline is preserved, visibly queued, and synchronized when connectivity returns.
+- [ ] Sync progress, success, failure, retry, duplicate prevention, and conflict handling are clear; a temporary network loss does not silently discard entered information.
+- [ ] Technician assignments, repair progress, vendor service evidence, and maintenance/calibration tasks use concise mobile flows and show their relevant states.
+- [ ] Mobile controls support touch and assistive technologies; essential actions do not depend on hover or gesture alone.
+- [ ] Phone field workflows and desktop inventory/admin workflows are each reviewed at their relevant viewport sizes.
+
+## 11. Final review
 
 - [ ] Every applicable section above has been reviewed; N/A items include a reason.
 - [ ] The most important task can be completed without instructions from a designer.
@@ -163,7 +176,7 @@ For each checked platform:
 
 ## Applicability note for simrs-web
 
-This project is a web frontend. Apply the HIG's transferable guidance on clarity, accessibility, hierarchy, feedback, forms, navigation, privacy, and responsive behavior. Mark Apple-only hardware, native system services, and platform-specific UI as N/A unless the product adds a native Apple target. This checklist complements the web platform's own accessibility and interaction requirements.
+SIMRS is described in its root README as a responsive web app and PWA, including phone workflows for mobile QR lookup, offline issue reporting, and technician work/vendor tracking. Apply transferable HIG guidance to both desktop and phone experiences. Treat camera access, offline queues, cached data, and synchronization as actual PWA workflows; mark Apple-only hardware or native services N/A unless a native target is introduced. This checklist complements web accessibility and PWA requirements.
 
 ## Official HIG index
 
