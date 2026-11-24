@@ -1,3 +1,15 @@
+## UI and UX work
+
+For any user-facing UI, layout, component, or interaction change:
+
+1. Read [the Apple HIG checklist index](docs/apple-hig/README.md) and the Markdown checklist file(s) relevant to the change. Use [the structured checklist](docs/apple-hig/checklist.json) when a machine-readable checklist is useful.
+2. Identify the target users, their main task, supported screen sizes, and input methods from the app and task context before choosing a visual direction. Preserve established product behavior and design conventions where they work.
+3. Consult the relevant official [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines) topic pages; the repository checklist is a summary, not a substitute for the current source. Prefer Apple’s Markdown page versions. For `/design` pages, try the `/tutorials/data` Markdown URL described in the source-reading guidance; verify that it contains the requested page. If that route fails, use the official page’s Markdown alternative or direct `.md` version when available. If the page cannot be read, say so and do not claim to have applied it.
+4. Apply the HIG’s transferable principles—clarity, hierarchy, accessibility, feedback, predictable interaction, and responsive layout—to this web app. Do not copy Apple-native navigation, controls, or system chrome into the web UI by default. Mark Apple-only platform features N/A unless this project adds a native Apple target.
+5. Design and implement the complete relevant states, including loading, empty, error, success, validation, disabled, and destructive states as applicable. Keep interactive controls functional and consistent with the app’s real data and behavior.
+6. Review keyboard access and visible focus, semantic structure and labels, contrast, text scaling, reduced motion where applicable, and responsive behavior at relevant viewport sizes. Inspect the rendered result and iterate when visual review is available.
+7. In the completion summary, name the HIG topics applied and note any important N/A items or constraints.
+
 ## Verification
 
 After every change, run `bun run format`, `bun run lint`, and `bun run check` from `web/`. All three must pass before marking the work complete.
