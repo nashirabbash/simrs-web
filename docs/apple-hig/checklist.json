@@ -1,0 +1,737 @@
+{
+  "schema_version": "1.0.0",
+  "source": "https://developer.apple.com/design/human-interface-guidelines",
+  "project": "simrs-web",
+  "default_status": "todo",
+  "statuses": [
+    "todo",
+    "done",
+    "na"
+  ],
+  "sections": [
+    {
+      "id": "01-scope-and-platform-fit",
+      "title": "Scope and platform fit",
+      "sources": [
+        {
+          "title": "Getting started",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/getting-started"
+        }
+      ],
+      "items": [
+        {
+          "id": "01-01-the-target-platforms-device-sizes-orientations-a",
+          "text": "The target platforms, device sizes, orientations, and input methods are named before design review.",
+          "status": "todo"
+        },
+        {
+          "id": "01-02-the-design-serves-the-task-and-context-people-us",
+          "text": "The design serves the task and context people use the product for, rather than copying platform chrome without a reason.",
+          "status": "todo"
+        },
+        {
+          "id": "01-03-platform-conventions-are-followed-where-the-prod",
+          "text": "Platform conventions are followed where the product runs natively; custom behavior has a clear user benefit.",
+          "status": "todo"
+        },
+        {
+          "id": "01-04-the-experience-adapts-when-the-same-task-moves-b",
+          "text": "The experience adapts when the same task moves between supported device sizes or contexts.",
+          "status": "todo"
+        },
+        {
+          "id": "01-05-platform-specific-sections-below-are-marked-appl",
+          "text": "Platform-specific sections below are marked applicable or N/A with a reason.",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "02-design-principles-and-experience-quality",
+      "title": "Design principles and experience quality",
+      "sources": [
+        {
+          "title": "Design principles",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/design-principles"
+        }
+      ],
+      "items": [
+        {
+          "id": "02-01-the-primary-purpose-and-next-useful-action-are-c",
+          "text": "The primary purpose and next useful action are clear on entry.",
+          "status": "todo"
+        },
+        {
+          "id": "02-02-content-is-prioritized-by-importance-visual-hier",
+          "text": "Content is prioritized by importance; visual hierarchy makes the task easy to scan.",
+          "status": "todo"
+        },
+        {
+          "id": "02-03-familiar-patterns-are-used-where-they-reduce-lea",
+          "text": "Familiar patterns are used where they reduce learning, and novel patterns are explained in context.",
+          "status": "todo"
+        },
+        {
+          "id": "02-04-the-interface-feels-direct-actions-produce-under",
+          "text": "The interface feels direct: actions produce understandable, timely results.",
+          "status": "todo"
+        },
+        {
+          "id": "02-05-the-design-avoids-unnecessary-steps-interruption",
+          "text": "The design avoids unnecessary steps, interruptions, and repeated data entry.",
+          "status": "todo"
+        },
+        {
+          "id": "02-06-people-can-recover-from-mistakes-and-understand-",
+          "text": "People can recover from mistakes and understand consequences before destructive actions.",
+          "status": "todo"
+        },
+        {
+          "id": "02-07-the-visual-style-supports-the-product-s-identity",
+          "text": "The visual style supports the product's identity without obscuring content or controls.",
+          "status": "todo"
+        },
+        {
+          "id": "02-08-similar-screens-and-actions-behave-consistently-",
+          "text": "Similar screens and actions behave consistently across the product.",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "03-accessibility-and-inclusion",
+      "title": "Accessibility and inclusion",
+      "sources": [
+        {
+          "title": "Accessibility",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility"
+        },
+        {
+          "title": "Inclusion",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/inclusion"
+        },
+        {
+          "title": "VoiceOver",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/voiceover"
+        }
+      ],
+      "items": [
+        {
+          "id": "03-01-text-remains-legible-at-enlarged-text-settings-c",
+          "text": "Text remains legible at enlarged text settings; content reflows without clipping or hiding actions.",
+          "status": "todo"
+        },
+        {
+          "id": "03-02-foreground-and-background-contrast-are-adequate-",
+          "text": "Foreground and background contrast are adequate in every supported appearance.",
+          "status": "todo"
+        },
+        {
+          "id": "03-03-color-is-not-the-only-way-to-distinguish-status-",
+          "text": "Color is not the only way to distinguish status, errors, categories, or selected states.",
+          "status": "todo"
+        },
+        {
+          "id": "03-04-controls-have-clear-accessible-names-roles-value",
+          "text": "Controls have clear accessible names, roles, values, and state descriptions.",
+          "status": "todo"
+        },
+        {
+          "id": "03-05-screen-reader-order-follows-the-visual-and-task-",
+          "text": "Screen-reader order follows the visual and task order; decorative content is ignored.",
+          "status": "todo"
+        },
+        {
+          "id": "03-06-focus-is-visible-logical-and-not-trapped-keyboar",
+          "text": "Focus is visible, logical, and not trapped; keyboard and assistive-device users can reach every core action.",
+          "status": "todo"
+        },
+        {
+          "id": "03-07-controls-are-large-and-spaced-well-enough-for-th",
+          "text": "Controls are large and spaced well enough for their target platform and interaction method.",
+          "status": "todo"
+        },
+        {
+          "id": "03-08-core-actions-do-not-depend-on-a-complex-gesture-",
+          "text": "Core actions do not depend on a complex gesture; an accessible alternative is provided.",
+          "status": "todo"
+        },
+        {
+          "id": "03-09-audio-only-information-has-captions-transcripts-",
+          "text": "Audio-only information has captions, transcripts, visual cues, or another equivalent where relevant.",
+          "status": "todo"
+        },
+        {
+          "id": "03-10-meaningful-visual-information-has-text-alternati",
+          "text": "Meaningful visual information has text alternatives or another nonvisual way to understand it.",
+          "status": "todo"
+        },
+        {
+          "id": "03-11-motion-flashing-sound-and-haptics-do-not-carry-e",
+          "text": "Motion, flashing, sound, and haptics do not carry essential information alone; reduced-motion or other relevant system preferences are respected.",
+          "status": "todo"
+        },
+        {
+          "id": "03-12-language-is-respectful-understandable-and-free-o",
+          "text": "Language is respectful, understandable, and free of assumptions about a person's identity, ability, or circumstances.",
+          "status": "todo"
+        },
+        {
+          "id": "03-13-dates-numbers-names-and-other-content-account-fo",
+          "text": "Dates, numbers, names, and other content account for localization and reading direction where supported.",
+          "status": "todo"
+        },
+        {
+          "id": "03-14-accessibility-has-been-reviewed-with-the-platfor",
+          "text": "Accessibility has been reviewed with the platform's assistive features, not only by visual inspection.",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "04-visual-foundations",
+      "title": "Visual foundations",
+      "sources": [
+        {
+          "title": "Color",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/color"
+        },
+        {
+          "title": "Dark Mode",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/dark-mode"
+        },
+        {
+          "title": "Layout",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/layout"
+        },
+        {
+          "title": "Materials",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/materials"
+        },
+        {
+          "title": "Typography",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/typography"
+        },
+        {
+          "title": "Icons",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/icons"
+        },
+        {
+          "title": "SF Symbols",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/sf-symbols"
+        },
+        {
+          "title": "Images",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/images"
+        },
+        {
+          "title": "Motion",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/motion"
+        },
+        {
+          "title": "Writing",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/writing"
+        },
+        {
+          "title": "Branding",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/branding"
+        }
+      ],
+      "items": [
+        {
+          "id": "04-01-layout-establishes-hierarchy-alignment-spacing-a",
+          "text": "Layout establishes hierarchy, alignment, spacing, and grouping; it adapts to available space.",
+          "status": "todo"
+        },
+        {
+          "id": "04-02-text-uses-a-readable-type-scale-line-length-weig",
+          "text": "Text uses a readable type scale, line length, weight, and contrast; hierarchy is consistent.",
+          "status": "todo"
+        },
+        {
+          "id": "04-03-color-communicates-intentionally-supports-status",
+          "text": "Color communicates intentionally, supports status meaning, and works in every supported appearance.",
+          "status": "todo"
+        },
+        {
+          "id": "04-04-light-and-dark-appearances-preserve-contrast-ima",
+          "text": "Light and dark appearances preserve contrast, image legibility, and semantic color meaning.",
+          "status": "todo"
+        },
+        {
+          "id": "04-05-icons-are-recognizable-consistent-and-paired-wit",
+          "text": "Icons are recognizable, consistent, and paired with labels when their meaning may be unclear.",
+          "status": "todo"
+        },
+        {
+          "id": "04-06-images-are-relevant-appropriately-cropped-and-sc",
+          "text": "Images are relevant, appropriately cropped and scaled, and do not replace necessary text.",
+          "status": "todo"
+        },
+        {
+          "id": "04-07-materials-translucency-shadows-and-layering-clar",
+          "text": "Materials, translucency, shadows, and layering clarify hierarchy rather than reduce legibility.",
+          "status": "todo"
+        },
+        {
+          "id": "04-08-motion-communicates-cause-state-or-spatial-relat",
+          "text": "Motion communicates cause, state, or spatial relationships; it is brief and nonessential to task completion.",
+          "status": "todo"
+        },
+        {
+          "id": "04-09-copy-is-concise-concrete-consistent-and-written-",
+          "text": "Copy is concise, concrete, consistent, and written in the user's language; labels describe the action or result.",
+          "status": "todo"
+        },
+        {
+          "id": "04-10-brand-elements-are-recognizable-without-making-t",
+          "text": "Brand elements are recognizable without making the product feel foreign to its platform.",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "05-navigation-content-and-common-task-patterns",
+      "title": "Navigation, content, and common task patterns",
+      "sources": [
+        {
+          "title": "Patterns",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/patterns"
+        },
+        {
+          "title": "Navigation and search",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/navigation-and-search"
+        },
+        {
+          "title": "Content",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/content"
+        }
+      ],
+      "items": [
+        {
+          "id": "05-01-navigation-makes-the-current-location-available-",
+          "text": "Navigation makes the current location, available destinations, and back path understandable.",
+          "status": "todo"
+        },
+        {
+          "id": "05-02-search-is-easy-to-find-when-content-is-extensive",
+          "text": "Search is easy to find when content is extensive; results, empty states, filters, and recovery are clear.",
+          "status": "todo"
+        },
+        {
+          "id": "05-03-charts-and-data-displays-have-meaningful-labels-",
+          "text": "Charts and data displays have meaningful labels, units, legends, and accessible equivalents.",
+          "status": "todo"
+        },
+        {
+          "id": "05-04-content-views-distinguish-reading-editing-and-se",
+          "text": "Content views distinguish reading, editing, and selection states and preserve user changes appropriately.",
+          "status": "todo"
+        },
+        {
+          "id": "05-05-forms-request-only-necessary-information-use-sui",
+          "text": "Forms request only necessary information, use suitable input types, and explain format requirements before errors occur.",
+          "status": "todo"
+        },
+        {
+          "id": "05-06-validation-identifies-the-affected-field-and-exp",
+          "text": "Validation identifies the affected field and explains how to fix it without discarding valid input.",
+          "status": "todo"
+        },
+        {
+          "id": "05-07-loading-states-appear-only-when-needed-communica",
+          "text": "Loading states appear only when needed, communicate progress when possible, and avoid blocking unrelated work.",
+          "status": "todo"
+        },
+        {
+          "id": "05-08-empty-unavailable-and-error-states-explain-what-",
+          "text": "Empty, unavailable, and error states explain what happened and offer a relevant next step.",
+          "status": "todo"
+        },
+        {
+          "id": "05-09-feedback-confirms-important-actions-and-reports-",
+          "text": "Feedback confirms important actions and reports outcomes at the right level of urgency.",
+          "status": "todo"
+        },
+        {
+          "id": "05-10-modals-are-reserved-for-focused-tasks-dismissal-",
+          "text": "Modals are reserved for focused tasks; dismissal and consequences are clear, and context is preserved.",
+          "status": "todo"
+        },
+        {
+          "id": "05-11-destructive-or-irreversible-actions-are-clearly-",
+          "text": "Destructive or irreversible actions are clearly identified and protected from accidental activation.",
+          "status": "todo"
+        },
+        {
+          "id": "05-12-undo-or-another-recovery-path-is-available-for-c",
+          "text": "Undo or another recovery path is available for consequential edits when practical.",
+          "status": "todo"
+        },
+        {
+          "id": "05-13-onboarding-teaches-only-what-people-need-to-star",
+          "text": "Onboarding teaches only what people need to start; it can be skipped or revisited when appropriate.",
+          "status": "todo"
+        },
+        {
+          "id": "05-14-help-is-contextual-and-easy-to-find-without-inte",
+          "text": "Help is contextual and easy to find without interrupting a task.",
+          "status": "todo"
+        },
+        {
+          "id": "05-15-account-creation-and-sign-in-do-not-create-an-un",
+          "text": "Account creation and sign-in do not create an unnecessary barrier; account and recovery states are understandable.",
+          "status": "todo"
+        },
+        {
+          "id": "05-16-settings-are-organized-around-user-goals-and-exp",
+          "text": "Settings are organized around user goals and explain the effect of important choices.",
+          "status": "todo"
+        },
+        {
+          "id": "05-17-notifications-are-timely-relevant-controllable-a",
+          "text": "Notifications are timely, relevant, controllable, and do not expose sensitive information unexpectedly.",
+          "status": "todo"
+        },
+        {
+          "id": "05-18-sharing-collaboration-file-handling-printing-rat",
+          "text": "Sharing, collaboration, file handling, printing, ratings, and reviews are included only where they serve a real user task.",
+          "status": "todo"
+        },
+        {
+          "id": "05-19-audio-video-full-screen-multitasking-and-live-vi",
+          "text": "Audio, video, full-screen, multitasking, and live-viewing behaviors account for interruption and changing context when relevant.",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "06-components-and-interaction-controls",
+      "title": "Components and interaction controls",
+      "sources": [
+        {
+          "title": "Components",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/components"
+        },
+        {
+          "title": "Content",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/content"
+        },
+        {
+          "title": "Layout and organization",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/layout-and-organization"
+        },
+        {
+          "title": "Menus and actions",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/menus-and-actions"
+        },
+        {
+          "title": "Presentation",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/presentation"
+        },
+        {
+          "title": "Selection and input",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/selection-and-input"
+        },
+        {
+          "title": "Status",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/status"
+        },
+        {
+          "title": "System experiences",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/system-experiences"
+        }
+      ],
+      "items": [
+        {
+          "id": "06-01-a-system-defined-component-is-used-where-it-matc",
+          "text": "A system-defined component is used where it matches the task and provides expected behavior.",
+          "status": "todo"
+        },
+        {
+          "id": "06-02-custom-controls-preserve-familiar-semantics-and-",
+          "text": "Custom controls preserve familiar semantics and communicate how to use them.",
+          "status": "todo"
+        },
+        {
+          "id": "06-03-each-control-has-a-clear-enabled-disabled-select",
+          "text": "Each control has a clear enabled, disabled, selected, focused, pressed, loading, and error state as applicable.",
+          "status": "todo"
+        },
+        {
+          "id": "06-04-menus-group-related-actions-use-concise-labels-a",
+          "text": "Menus group related actions, use concise labels, and distinguish destructive actions.",
+          "status": "todo"
+        },
+        {
+          "id": "06-05-selection-is-visible-and-understandable-multi-se",
+          "text": "Selection is visible and understandable; multi-select behavior and exit path are clear.",
+          "status": "todo"
+        },
+        {
+          "id": "06-06-status-indicators-distinguish-progress-success-w",
+          "text": "Status indicators distinguish progress, success, warning, and failure without relying on color alone.",
+          "status": "todo"
+        },
+        {
+          "id": "06-07-presentation-style-matches-the-importance-and-sc",
+          "text": "Presentation style matches the importance and scope of the task; the underlying context is not obscured unnecessarily.",
+          "status": "todo"
+        },
+        {
+          "id": "06-08-text-image-chart-and-web-content-remain-legible-",
+          "text": "Text, image, chart, and web content remain legible, responsive, and accessible in their containers.",
+          "status": "todo"
+        },
+        {
+          "id": "06-09-repeated-components-share-consistent-spacing-lab",
+          "text": "Repeated components share consistent spacing, labels, states, and behavior.",
+          "status": "todo"
+        },
+        {
+          "id": "06-10-system-experiences-and-system-owned-ui-are-used-",
+          "text": "System experiences and system-owned UI are used where appropriate instead of imitating them.",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "07-input-methods",
+      "title": "Input methods",
+      "sources": [
+        {
+          "title": "Inputs",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/inputs"
+        },
+        {
+          "title": "Gestures",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/gestures"
+        },
+        {
+          "title": "Keyboards",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/keyboards"
+        },
+        {
+          "title": "Pointing devices",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/pointing-devices"
+        },
+        {
+          "title": "Focus and selection",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/focus-and-selection"
+        }
+      ],
+      "items": [
+        {
+          "id": "07-01-touch-pointer-keyboard-remote-or-other-supported",
+          "text": "Touch, pointer, keyboard, remote, or other supported inputs can complete the core task.",
+          "status": "todo"
+        },
+        {
+          "id": "07-02-focus-and-selection-are-visible-and-move-in-a-pr",
+          "text": "Focus and selection are visible and move in a predictable order.",
+          "status": "todo"
+        },
+        {
+          "id": "07-03-keyboard-shortcuts-and-hardware-controls-supplem",
+          "text": "Keyboard shortcuts and hardware controls supplement discoverable on-screen actions.",
+          "status": "todo"
+        },
+        {
+          "id": "07-04-gestures-are-consistent-discoverable-when-needed",
+          "text": "Gestures are consistent, discoverable when needed, and have an alternative for essential actions.",
+          "status": "todo"
+        },
+        {
+          "id": "07-05-pointer-hover-click-drag-and-target-behavior-is-",
+          "text": "Pointer hover, click, drag, and target behavior is appropriate where pointing devices are supported.",
+          "status": "todo"
+        },
+        {
+          "id": "07-06-hardware-specific-inputs-action-button-camera-co",
+          "text": "Hardware-specific inputs (Action button, Camera Control, Digital Crown, Apple Pencil, eyes, motion sensors, or remotes) are supported only when relevant and documented in the experience.",
+          "status": "todo"
+        },
+        {
+          "id": "07-07-input-methods-do-not-conflict-with-assistive-tec",
+          "text": "Input methods do not conflict with assistive technology or platform navigation.",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "08-privacy-accounts-and-integrated-technologies",
+      "title": "Privacy, accounts, and integrated technologies",
+      "sources": [
+        {
+          "title": "Privacy",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/privacy"
+        },
+        {
+          "title": "Technologies",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/technologies"
+        }
+      ],
+      "items": [
+        {
+          "id": "08-01-requests-for-personal-data-or-device-capabilitie",
+          "text": "Requests for personal data or device capabilities are contextual, necessary, and explained before access is requested.",
+          "status": "todo"
+        },
+        {
+          "id": "08-02-people-can-understand-what-data-is-used-how-it-a",
+          "text": "People can understand what data is used, how it affects the experience, and how to manage or revoke access.",
+          "status": "todo"
+        },
+        {
+          "id": "08-03-sensitive-content-is-not-exposed-in-notification",
+          "text": "Sensitive content is not exposed in notifications, previews, shared screens, or public contexts without a clear choice.",
+          "status": "todo"
+        },
+        {
+          "id": "08-04-sign-in-purchases-payments-subscriptions-and-acc",
+          "text": "Sign-in, purchases, payments, subscriptions, and account changes clearly identify the action, cost, and consequences.",
+          "status": "todo"
+        },
+        {
+          "id": "08-05-ai-or-machine-learning-features-communicate-when",
+          "text": "AI or machine-learning features communicate when content is generated or transformed, provide meaningful controls, and support correction when appropriate.",
+          "status": "todo"
+        },
+        {
+          "id": "08-06-cloud-sync-sharing-location-maps-media-health-ho",
+          "text": "Cloud sync, sharing, location, maps, media, health, home, wallet, NFC, and other integrations are included only when they support a defined user need.",
+          "status": "todo"
+        },
+        {
+          "id": "08-07-integrated-features-handle-unavailable-permissio",
+          "text": "Integrated features handle unavailable permission, network, device, or service states gracefully.",
+          "status": "todo"
+        },
+        {
+          "id": "08-08-background-always-on-and-cross-device-behavior-p",
+          "text": "Background, always-on, and cross-device behavior preserves privacy and keeps information current where applicable.",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "09-platform-specific-review",
+      "title": "Platform-specific review",
+      "sources": [
+        {
+          "title": "Designing for iOS, iPadOS, macOS, tvOS, visionOS, watchOS, and games",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/getting-started"
+        }
+      ],
+      "items": [
+        {
+          "id": "09-01-ios",
+          "text": "iOS",
+          "status": "todo"
+        },
+        {
+          "id": "09-02-ipados",
+          "text": "iPadOS",
+          "status": "todo"
+        },
+        {
+          "id": "09-03-macos",
+          "text": "macOS",
+          "status": "todo"
+        },
+        {
+          "id": "09-04-tvos",
+          "text": "tvOS",
+          "status": "todo"
+        },
+        {
+          "id": "09-05-visionos-spatial-experiences",
+          "text": "visionOS / spatial experiences",
+          "status": "todo"
+        },
+        {
+          "id": "09-06-watchos-glanceable-experiences",
+          "text": "watchOS / glanceable experiences",
+          "status": "todo"
+        },
+        {
+          "id": "09-07-games",
+          "text": "Games",
+          "status": "todo"
+        },
+        {
+          "id": "09-08-iphone-duo-multiple-display-behavior-if-supporte",
+          "text": "iPhone Duo / multiple-display behavior, if supported",
+          "status": "todo"
+        },
+        {
+          "id": "09-09-right-to-left-layout-and-localization-if-support",
+          "text": "Right-to-left layout and localization, if supported",
+          "status": "todo"
+        },
+        {
+          "id": "09-10-screen-size-safe-areas-windowing-orientation-and",
+          "text": "Screen size, safe areas, windowing, orientation, and system UI are accounted for.",
+          "status": "todo"
+        },
+        {
+          "id": "09-11-platform-navigation-input-text-controls-and-acce",
+          "text": "Platform navigation, input, text, controls, and accessibility conventions are followed.",
+          "status": "todo"
+        },
+        {
+          "id": "09-12-multitasking-interruptions-device-state-and-hand",
+          "text": "Multitasking, interruptions, device state, and handoff between contexts are considered.",
+          "status": "todo"
+        },
+        {
+          "id": "09-13-the-feature-is-tested-on-the-smallest-and-larges",
+          "text": "The feature is tested on the smallest and largest supported layouts and with the primary input method.",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "10-final-review",
+      "title": "Final review",
+      "sources": [],
+      "items": [
+        {
+          "id": "10-01-every-applicable-section-above-has-been-reviewed",
+          "text": "Every applicable section above has been reviewed; N/A items include a reason.",
+          "status": "todo"
+        },
+        {
+          "id": "10-02-the-most-important-task-can-be-completed-without",
+          "text": "The most important task can be completed without instructions from a designer.",
+          "status": "todo"
+        },
+        {
+          "id": "10-03-the-screen-has-been-checked-for-loading-empty-er",
+          "text": "The screen has been checked for loading, empty, error, success, disabled, and destructive states.",
+          "status": "todo"
+        },
+        {
+          "id": "10-04-accessibility-enlarged-text-contrast-keyboard-fo",
+          "text": "Accessibility, enlarged text, contrast, keyboard/focus, and assistive-technology behavior have been reviewed.",
+          "status": "todo"
+        },
+        {
+          "id": "10-05-the-experience-has-been-reviewed-on-all-supporte",
+          "text": "The experience has been reviewed on all supported screen sizes, appearances, and input methods.",
+          "status": "todo"
+        },
+        {
+          "id": "10-06-the-design-uses-platform-specific-recommendation",
+          "text": "The design uses platform-specific recommendations only for platforms the product actually supports.",
+          "status": "todo"
+        },
+        {
+          "id": "10-07-open-issues-and-deliberate-exceptions-are-record",
+          "text": "Open issues and deliberate exceptions are recorded with an owner or follow-up.",
+          "status": "todo"
+        }
+      ]
+    }
+  ]
+}
