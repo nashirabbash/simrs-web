@@ -33,6 +33,14 @@ export default [
     },
   },
   {
+    ignores: [
+      'src/components/ui/**',
+      'src/hooks/use-highlighted-code.ts',
+      'src/hooks/use-mobile.ts',
+      'src/lib/highlighter.tsx',
+    ],
+  },
+  {
     rules: {
       'import/no-cycle': 'off',
       'import/order': 'off',
