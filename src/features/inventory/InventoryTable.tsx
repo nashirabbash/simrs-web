@@ -194,7 +194,7 @@ export function InventoryTable({
                 scope="col"
                 className="h-11 w-24 border-b border-border px-2 text-right text-[11px] font-semibold tracking-wider text-muted-foreground uppercase"
               >
-                QR / Aksi
+                Detail
               </th>
             </tr>
           </thead>

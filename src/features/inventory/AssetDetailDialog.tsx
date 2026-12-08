@@ -1,9 +1,5 @@
-import { getPhotoActionLabel } from './photoAction.helper'
-import { useRef } from 'react'
 import { Input } from '@/components/ui/input'
-import { CameraIcon, ChevronRightIcon, ImageOffIcon } from 'lucide-react'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { Button } from '@/components/ui/button'
+import { ChevronRightIcon } from 'lucide-react'
 import {
   Dialog,
   DialogContent,
@@ -33,6 +29,7 @@ import type {
   MedicalAsset,
 } from './inventory.types'
 import { AssetDetailEditActions } from './AssetDetailEditActions'
+import { AssetPhotoPicker } from './AssetPhotoPicker'
 
 interface AssetDetailDialogProps {
   asset: MedicalAsset | null
@@ -67,7 +64,6 @@ export function AssetDetailDialog({
   onSaveEdit,
   onArchiveAsset,
 }: AssetDetailDialogProps) {
-  const photoInputRef = useRef<HTMLInputElement | null>(null)
   const isEditing = edit !== null && edit.assetId === asset?.assetId
 
   return (
@@ -105,43 +101,12 @@ export function AssetDetailDialog({
               </DialogDescription>
             </DialogHeader>
 
-            <div className="flex flex-col items-center gap-2.5 py-1">
-              <Avatar className="size-32 rounded-3xl after:border-0">
-                {asset.photoUrl && (
-                  <AvatarImage
-                    src={asset.photoUrl}
-                    alt={`Foto ${asset.assetName}`}
-                    className="rounded-3xl object-cover"
-                  />
-                )}
-                <AvatarFallback className="rounded-3xl bg-surface-subtle text-muted-foreground">
-                  <ImageOffIcon className="size-9" />
-                </AvatarFallback>
-              </Avatar>
-              <input
-                ref={photoInputRef}
-                type="file"
-                accept="image/jpeg,image/png,image/webp,image/gif"
-                className="hidden"
-                onChange={(event) => {
-                  const picked = event.target.files?.[0]
-                  if (picked) {
-                    onUploadPhoto(asset.assetId, picked)
-                    event.target.value = ''
-                  }
-                }}
-              />
-              <Button
-                type="button"
-                variant="outline"
-                size="xs"
-                disabled={isUploadingPhoto}
-                onClick={() => photoInputRef.current?.click()}
-              >
-                <CameraIcon data-icon="inline-start" />
-                {getPhotoActionLabel(isUploadingPhoto, Boolean(asset.photoUrl))}
-              </Button>
-            </div>
+            <AssetPhotoPicker
+              assetName={asset.assetName}
+              photoUrl={asset.photoUrl}
+              isUploading={isUploadingPhoto}
+              onUpload={(file) => onUploadPhoto(asset.assetId, file)}
+            />
 
             <div className="flex flex-col gap-3">
               <span className="px-1 text-xs font-semibold text-muted-foreground">
