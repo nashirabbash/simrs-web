@@ -1,15 +1,19 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import {
   AlertTriangleIcon,
   ArrowLeftIcon,
   CameraIcon,
+  CheckIcon,
   ImageIcon,
   ImageOffIcon,
+  PencilIcon,
   ScanLineIcon,
+  XIcon,
 } from 'lucide-react'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { useAppDispatch, useAppSelector } from '@/store'
 import { setStatusBanner } from '@/store/inventory-slice'
 import { ConditionBadge } from './ConditionBadge'
@@ -29,6 +33,9 @@ export function TechnicianAssetPage({ assetId }: TechnicianAssetPageProps) {
   const cameraInputRef = useRef<HTMLInputElement | null>(null)
   const galleryInputRef = useRef<HTMLInputElement | null>(null)
   const { statusBanner } = useAppSelector((state) => state.inventory)
+  const [isEditing, setIsEditing] = useState(false)
+  const [nameDraft, setNameDraft] = useState('')
+  const [serialDraft, setSerialDraft] = useState('')
 
   const detailQuery = useAssetDetailQuery(assetId)
   const updateMutation = useUpdateAssetMutation()
@@ -44,6 +51,37 @@ export function TechnicianAssetPage({ assetId }: TechnicianAssetPageProps) {
       dispatch(
         setStatusBanner(
           err instanceof Error ? err.message : 'Gagal menyimpan foto.',
+        ),
+      )
+    }
+  }
+
+  function startEditing() {
+    if (!asset) return
+    setNameDraft(asset.assetName)
+    setSerialDraft(asset.serialNumber)
+    setIsEditing(true)
+  }
+
+  async function saveEdits() {
+    if (!asset) return
+    const name = nameDraft.trim()
+    if (!name) {
+      dispatch(setStatusBanner('Nama alat tidak boleh kosong.'))
+      return
+    }
+    try {
+      await updateMutation.mutateAsync({
+        assetId: asset.assetId,
+        assetName: name,
+        serialNumber: serialDraft.trim(),
+      })
+      setIsEditing(false)
+      dispatch(setStatusBanner('Detail unit disimpan.'))
+    } catch (err) {
+      dispatch(
+        setStatusBanner(
+          err instanceof Error ? err.message : 'Gagal menyimpan detail unit.',
         ),
       )
     }
@@ -114,10 +152,21 @@ export function TechnicianAssetPage({ assetId }: TechnicianAssetPageProps) {
           </div>
         )}
 
-        <div className="flex flex-col items-center gap-3 text-center">
-          <h1 className="text-xl font-semibold tracking-tight text-foreground">
-            {asset.assetName}
-          </h1>
+        <div className="flex w-full flex-col items-center gap-3 text-center">
+          {isEditing ? (
+            <Input
+              value={nameDraft}
+              onChange={(e) => setNameDraft(e.target.value)}
+              aria-label="Nama alat"
+              placeholder="Nama alat"
+              autoFocus
+              className="text-center text-lg font-semibold"
+            />
+          ) : (
+            <h1 className="text-xl font-semibold tracking-tight text-foreground">
+              {asset.assetName}
+            </h1>
+          )}
 
           <Avatar className="size-32 rounded-3xl after:border-0">
             {asset.photoUrl && (
@@ -191,9 +240,19 @@ export function TechnicianAssetPage({ assetId }: TechnicianAssetPageProps) {
           </span>
 
           <div className="flex items-center justify-between gap-3 rounded-2xl bg-surface-subtle px-4 py-3.5">
-            <span className="truncate font-mono text-sm font-medium text-foreground">
-              {asset.serialNumber || asset.inventoryNumber || '—'}
-            </span>
+            {isEditing ? (
+              <Input
+                value={serialDraft}
+                onChange={(e) => setSerialDraft(e.target.value)}
+                aria-label="Serial number"
+                placeholder="Serial number"
+                className="font-mono text-sm"
+              />
+            ) : (
+              <span className="truncate font-mono text-sm font-medium text-foreground">
+                {asset.serialNumber || asset.inventoryNumber || '—'}
+              </span>
+            )}
             <ConditionBadge condition={asset.condition} />
           </div>
 
@@ -217,14 +276,42 @@ export function TechnicianAssetPage({ assetId }: TechnicianAssetPageProps) {
       </main>
 
       <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border/70 bg-background/95 px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xs">
-        <div className="mx-auto max-w-md">
-          <Link
-            to="/mobile/scan"
-            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-brand text-sm font-semibold text-brand-foreground shadow-xs"
-          >
-            <ScanLineIcon className="size-4" />
-            Kembali ke Scanner
-          </Link>
+        <div className="mx-auto flex max-w-md gap-2">
+          {isEditing ? (
+            <>
+              <Button
+                type="button"
+                variant="outline"
+                size="lg"
+                disabled={updateMutation.isPending}
+                onClick={() => setIsEditing(false)}
+                className="h-11 flex-1 rounded-2xl"
+              >
+                <XIcon data-icon="inline-start" />
+                Batal
+              </Button>
+              <Button
+                type="button"
+                size="lg"
+                disabled={updateMutation.isPending}
+                onClick={() => void saveEdits()}
+                className="h-11 flex-1 rounded-2xl bg-brand text-brand-foreground shadow-xs"
+              >
+                <CheckIcon data-icon="inline-start" />
+                Simpan
+              </Button>
+            </>
+          ) : (
+            <Button
+              type="button"
+              size="lg"
+              onClick={startEditing}
+              className="h-11 w-full rounded-2xl bg-brand text-brand-foreground shadow-xs"
+            >
+              <PencilIcon data-icon="inline-start" />
+              Edit
+            </Button>
+          )}
         </div>
       </nav>
     </div>
