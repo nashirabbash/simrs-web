@@ -1,10 +1,4 @@
-import {
-  ArchiveIcon,
-  EyeIcon,
-  ImageIcon,
-  MoreVerticalIcon,
-  QrCodeIcon,
-} from 'lucide-react'
+import { ArchiveIcon, EyeIcon, ImageIcon, MoreVerticalIcon } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -17,14 +11,12 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { ConditionBadge } from './ConditionBadge'
-import type { AssetCondition, MedicalAsset } from './inventory.types'
+import type { MedicalAsset } from './inventory.types'
 
 interface InventoryTableRowProps {
   asset: MedicalAsset
   isDuplicateInventory: boolean
   onSelectAsset: (assetId: string) => void
-  onOpenQr: (assetId: string) => void
-  onChangeCondition: (assetId: string, condition: AssetCondition) => void
   onArchiveAsset: (assetId: string) => void
 }
 
@@ -32,8 +24,6 @@ export function InventoryTableRow({
   asset,
   isDuplicateInventory,
   onSelectAsset,
-  onOpenQr,
-  onChangeCondition,
   onArchiveAsset,
 }: InventoryTableRowProps) {
   return (
@@ -125,18 +115,7 @@ export function InventoryTableRow({
         )}
       </td>
       <td className="border-b border-border/60 px-2 py-3 text-right align-middle whitespace-nowrap">
-        <div className="inline-flex items-center gap-1">
-          <Button
-            type="button"
-            variant="outline"
-            size="xs"
-            onClick={() => onOpenQr(asset.assetId)}
-            aria-label={`Generate QR untuk ${asset.assetName}`}
-            className="rounded-lg"
-          >
-            <QrCodeIcon data-icon="inline-start" />
-            QR
-          </Button>
+        <div className="inline-flex items-center justify-end">
           <DropdownMenu>
             <DropdownMenuTrigger
               render={
@@ -155,29 +134,6 @@ export function InventoryTableRow({
                 <DropdownMenuItem onClick={() => onSelectAsset(asset.assetId)}>
                   <EyeIcon />
                   Lihat & Edit Detail
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => onOpenQr(asset.assetId)}>
-                  <QrCodeIcon />
-                  Generate QR Code
-                </DropdownMenuItem>
-              </DropdownMenuGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuGroup>
-                <DropdownMenuLabel>Ubah Kondisi</DropdownMenuLabel>
-                <DropdownMenuItem
-                  onClick={() => onChangeCondition(asset.assetId, 'B')}
-                >
-                  Baik (B)
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() => onChangeCondition(asset.assetId, 'RR')}
-                >
-                  Rusak Ringan (RR)
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() => onChangeCondition(asset.assetId, 'RB')}
-                >
-                  Rusak Berat (RB)
                 </DropdownMenuItem>
               </DropdownMenuGroup>
               <DropdownMenuSeparator />

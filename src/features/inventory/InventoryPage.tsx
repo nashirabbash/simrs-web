@@ -30,6 +30,7 @@ import { AssetQrDialog } from './AssetQrDialog'
 import { BulkQrDialog } from './BulkQrDialog'
 import { useAssetsQuery } from './hooks/useAssetsQuery'
 import { useCreateAssetMutation } from './hooks/useCreateAssetMutation'
+import { useDetailEdit } from './hooks/useDetailEdit'
 import { useUpdateAssetMutation } from './hooks/useUpdateAssetMutation'
 import { useUploadPhotoMutation } from './hooks/useUploadPhotoMutation'
 import { ImportExcelDialog } from './ImportExcelDialog'
@@ -79,6 +80,7 @@ export function InventoryPage() {
   const hasActiveFilters = Boolean(
     inv.searchQuery.trim() || inv.activeFilter !== 'all' || inv.sortColumn,
   )
+  const detailEdit = useDetailEdit(selectedAsset)
 
   async function handleCreateSubmit() {
     if (!inv.draft.assetName.trim()) {
@@ -218,10 +220,6 @@ export function InventoryPage() {
               hasActiveFilters={hasActiveFilters}
               onToggleSort={(column) => dispatch(toggleSort(column))}
               onSelectAsset={(id) => dispatch(selectAsset(id))}
-              onOpenQr={(id) => dispatch(openQrForAsset(id))}
-              onChangeCondition={(assetId, condition) => {
-                void updateMutation.mutateAsync({ assetId, condition })
-              }}
               onArchiveAsset={archiveById}
               onResetFilters={() => dispatch(resetFilters())}
             />
@@ -266,6 +264,7 @@ export function InventoryPage() {
         onChangeLocation={(assetId, location) => {
           void updateMutation.mutateAsync({ assetId, location })
         }}
+        {...detailEdit}
         onArchiveAsset={archiveById}
       />
       <AssetQrDialog

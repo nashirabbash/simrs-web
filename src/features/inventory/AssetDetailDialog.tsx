@@ -1,4 +1,6 @@
+import { getPhotoActionLabel } from './photoAction.helper'
 import { useRef } from 'react'
+import { Input } from '@/components/ui/input'
 import { CameraIcon, ChevronRightIcon, ImageOffIcon } from 'lucide-react'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
@@ -20,8 +22,17 @@ import {
 import { Separator } from '@/components/ui/separator'
 import { CertificateUploadSection } from './CertificateUploadSection'
 import { ConditionBadge } from './ConditionBadge'
-import { CONDITION_META, HOSPITAL_LOCATIONS } from './inventory.constants'
-import type { AssetCondition, MedicalAsset } from './inventory.types'
+import {
+  CONDITION_META,
+  CONDITION_OPTIONS,
+  HOSPITAL_LOCATIONS,
+} from './inventory.constants'
+import type {
+  AssetCondition,
+  DetailEditDraft,
+  MedicalAsset,
+} from './inventory.types'
+import { AssetDetailEditActions } from './AssetDetailEditActions'
 
 interface AssetDetailDialogProps {
   asset: MedicalAsset | null
@@ -31,15 +42,13 @@ interface AssetDetailDialogProps {
   onUploadPhoto: (assetId: string, file: File) => void
   onChangeCondition: (assetId: string, condition: AssetCondition) => void
   onChangeLocation: (assetId: string, location: string) => void
+  edit: DetailEditDraft | null
+  isSaving: boolean
+  onStartEdit: () => void
+  onEditChange: (field: 'assetName' | 'serialNumber', value: string) => void
+  onCancelEdit: () => void
+  onSaveEdit: () => void
   onArchiveAsset: (assetId: string) => void
-}
-
-const conditionOptions: AssetCondition[] = ['B', 'RR', 'RB']
-
-function getPhotoActionLabel(uploading: boolean, hasPhoto: boolean): string {
-  if (uploading) return 'Menyimpan Foto...'
-  if (hasPhoto) return 'Ganti Foto Alat'
-  return 'Unggah Foto Alat'
 }
 
 export function AssetDetailDialog({
@@ -50,9 +59,16 @@ export function AssetDetailDialog({
   onUploadPhoto,
   onChangeCondition,
   onChangeLocation,
+  edit,
+  isSaving,
+  onStartEdit,
+  onEditChange,
+  onCancelEdit,
+  onSaveEdit,
   onArchiveAsset,
 }: AssetDetailDialogProps) {
   const photoInputRef = useRef<HTMLInputElement | null>(null)
+  const isEditing = edit !== null && edit.assetId === asset?.assetId
 
   return (
     <Dialog
@@ -65,9 +81,25 @@ export function AssetDetailDialog({
         {asset && (
           <div className="flex flex-col gap-5">
             <DialogHeader className="items-center text-center">
-              <DialogTitle className="text-lg font-semibold">
-                {asset.assetName}
-              </DialogTitle>
+              <DialogTitle
+                render={
+                  isEditing ? (
+                    <Input
+                      value={edit.assetName}
+                      onChange={(e) =>
+                        onEditChange('assetName', e.target.value)
+                      }
+                      aria-label="Nama alat"
+                      placeholder="Nama alat"
+                      className="text-center text-lg font-semibold"
+                    />
+                  ) : (
+                    <span className="text-lg font-semibold">
+                      {asset.assetName}
+                    </span>
+                  )
+                }
+              />
               <DialogDescription className="sr-only">
                 Detail profil unit alat kesehatan {asset.assetName}
               </DialogDescription>
@@ -117,9 +149,21 @@ export function AssetDetailDialog({
               </span>
 
               <div className="flex items-center justify-between gap-3 rounded-2xl bg-surface-subtle px-4 py-3.5">
-                <span className="truncate font-mono text-sm font-medium text-foreground">
-                  {asset.serialNumber || asset.inventoryNumber || '—'}
-                </span>
+                {isEditing ? (
+                  <Input
+                    value={edit.serialNumber}
+                    onChange={(e) =>
+                      onEditChange('serialNumber', e.target.value)
+                    }
+                    aria-label="Serial number"
+                    placeholder="Serial number"
+                    className="font-mono text-sm"
+                  />
+                ) : (
+                  <span className="truncate font-mono text-sm font-medium text-foreground">
+                    {asset.serialNumber || asset.inventoryNumber || '—'}
+                  </span>
+                )}
                 <ConditionBadge condition={asset.condition} />
               </div>
 
@@ -183,7 +227,7 @@ export function AssetDetailDialog({
                     </SelectTrigger>
                     <SelectContent align="end">
                       <SelectGroup>
-                        {conditionOptions.map((code) => (
+                        {CONDITION_OPTIONS.map((code) => (
                           <SelectItem key={code} value={code}>
                             {CONDITION_META[code].shortLabel}
                           </SelectItem>
@@ -234,6 +278,17 @@ export function AssetDetailDialog({
               >
                 Arsipkan Unit
               </button>
+
+              <div className="flex gap-2">
+                <AssetDetailEditActions
+                  isEditing={isEditing}
+                  isSaving={isSaving}
+                  canSave={Boolean(edit?.assetName.trim())}
+                  onStart={onStartEdit}
+                  onCancel={onCancelEdit}
+                  onSave={onSaveEdit}
+                />
+              </div>
             </div>
           </div>
         )}

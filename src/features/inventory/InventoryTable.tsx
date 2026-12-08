@@ -10,12 +10,7 @@ import {
   EmptyTitle,
 } from '@/components/ui/empty'
 import { InventoryTableRow } from './InventoryTableRow'
-import type {
-  AssetCondition,
-  MedicalAsset,
-  SortColumn,
-  SortDirection,
-} from './inventory.types'
+import type { MedicalAsset, SortColumn, SortDirection } from './inventory.types'
 
 interface InventoryTableProps {
   assets: MedicalAsset[]
@@ -26,8 +21,6 @@ interface InventoryTableProps {
   hasActiveFilters: boolean
   onToggleSort: (column: SortColumn) => void
   onSelectAsset: (assetId: string) => void
-  onOpenQr: (assetId: string) => void
-  onChangeCondition: (assetId: string, condition: AssetCondition) => void
   onArchiveAsset: (assetId: string) => void
   onResetFilters: () => void
 }
@@ -99,8 +92,6 @@ export function InventoryTable({
   hasActiveFilters,
   onToggleSort,
   onSelectAsset,
-  onOpenQr,
-  onChangeCondition,
   onArchiveAsset,
   onResetFilters,
 }: InventoryTableProps) {
@@ -217,8 +208,6 @@ export function InventoryTable({
                   duplicateInventoryNumbers.has(asset.inventoryNumber.trim())
                 }
                 onSelectAsset={onSelectAsset}
-                onOpenQr={onOpenQr}
-                onChangeCondition={onChangeCondition}
                 onArchiveAsset={onArchiveAsset}
               />
             ))}

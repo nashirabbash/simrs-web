@@ -1,6 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
 import type {
+  DetailEditDraft,
   InventoryFilter,
   NewAssetDraft,
   SortColumn,
@@ -22,6 +23,7 @@ interface InventoryState {
   draftPhotoName: string | null
   draftError: string | null
   statusBanner: string | null
+  detailEdit: DetailEditDraft | null
 }
 
 const emptyDraft: NewAssetDraft = {
@@ -50,6 +52,7 @@ const initialState: InventoryState = {
   draftPhotoName: null,
   draftError: null,
   statusBanner: null,
+  detailEdit: null,
 }
 
 const sortLabels: Record<SortColumn, string> = {
@@ -121,6 +124,23 @@ const inventorySlice = createSlice({
     },
     selectAsset(state, action: PayloadAction<string | null>) {
       state.selectedAssetId = action.payload
+      state.detailEdit = null
+    },
+    startDetailEdit(state, action: PayloadAction<DetailEditDraft>) {
+      state.detailEdit = action.payload
+    },
+    setDetailEditField(
+      state,
+      action: PayloadAction<{
+        field: 'assetName' | 'serialNumber'
+        value: string
+      }>,
+    ) {
+      if (!state.detailEdit) return
+      state.detailEdit[action.payload.field] = action.payload.value
+    },
+    cancelDetailEdit(state) {
+      state.detailEdit = null
     },
     openQrForAsset(state, action: PayloadAction<string>) {
       state.qrTargetAssetId = action.payload
@@ -152,6 +172,9 @@ export const {
   setDraftError,
   resetDraftAfterSave,
   selectAsset,
+  startDetailEdit,
+  setDetailEditField,
+  cancelDetailEdit,
   openQrForAsset,
   setQrDialogOpen,
   setBulkQrDialogOpen,

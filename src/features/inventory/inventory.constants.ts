@@ -13,6 +13,8 @@ export const HOSPITAL_LOCATIONS = [
   'Gudang IPSRS',
 ] as const
 
+export const CONDITION_OPTIONS: AssetCondition[] = ['B', 'RR', 'RB']
+
 export const CONDITION_META: Record<
   AssetCondition,
   {

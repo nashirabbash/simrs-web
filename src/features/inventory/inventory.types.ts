@@ -58,6 +58,12 @@ export interface NewCertificateDraft {
   statedResult: string
 }
 
+export interface DetailEditDraft {
+  assetId: string
+  assetName: string
+  serialNumber: string
+}
+
 export interface InventoryCounts {
   total: number
   good: number
