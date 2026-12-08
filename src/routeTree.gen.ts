@@ -10,33 +10,89 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ScanRouteImport } from './routes/scan'
+import { Route as AssetsAssetIdRouteImport } from './routes/assets.$assetId'
+import { Route as MobileScanRouteImport } from './routes/mobile.scan'
+import { Route as MobileAssetsAssetIdRouteImport } from './routes/mobile.assets.$assetId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ScanRoute = ScanRouteImport.update({
+  id: '/scan',
+  path: '/scan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssetsAssetIdRoute = AssetsAssetIdRouteImport.update({
+  id: '/assets/$assetId',
+  path: '/assets/$assetId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MobileScanRoute = MobileScanRouteImport.update({
+  id: '/mobile/scan',
+  path: '/mobile/scan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MobileAssetsAssetIdRoute = MobileAssetsAssetIdRouteImport.update({
+  id: '/mobile/assets/$assetId',
+  path: '/mobile/assets/$assetId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/scan': typeof ScanRoute
+  '/assets/$assetId': typeof AssetsAssetIdRoute
+  '/mobile/scan': typeof MobileScanRoute
+  '/mobile/assets/$assetId': typeof MobileAssetsAssetIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/scan': typeof ScanRoute
+  '/assets/$assetId': typeof AssetsAssetIdRoute
+  '/mobile/scan': typeof MobileScanRoute
+  '/mobile/assets/$assetId': typeof MobileAssetsAssetIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/scan': typeof ScanRoute
+  '/assets/$assetId': typeof AssetsAssetIdRoute
+  '/mobile/scan': typeof MobileScanRoute
+  '/mobile/assets/$assetId': typeof MobileAssetsAssetIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/scan'
+    | '/assets/$assetId'
+    | '/mobile/scan'
+    | '/mobile/assets/$assetId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/scan'
+    | '/assets/$assetId'
+    | '/mobile/scan'
+    | '/mobile/assets/$assetId'
+  id:
+    | '__root__'
+    | '/'
+    | '/scan'
+    | '/assets/$assetId'
+    | '/mobile/scan'
+    | '/mobile/assets/$assetId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ScanRoute: typeof ScanRoute
+  AssetsAssetIdRoute: typeof AssetsAssetIdRoute
+  MobileScanRoute: typeof MobileScanRoute
+  MobileAssetsAssetIdRoute: typeof MobileAssetsAssetIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +104,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/scan': {
+      id: '/scan'
+      path: '/scan'
+      fullPath: '/scan'
+      preLoaderRoute: typeof ScanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assets/$assetId': {
+      id: '/assets/$assetId'
+      path: '/assets/$assetId'
+      fullPath: '/assets/$assetId'
+      preLoaderRoute: typeof AssetsAssetIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mobile/scan': {
+      id: '/mobile/scan'
+      path: '/mobile/scan'
+      fullPath: '/mobile/scan'
+      preLoaderRoute: typeof MobileScanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mobile/assets/$assetId': {
+      id: '/mobile/assets/$assetId'
+      path: '/mobile/assets/$assetId'
+      fullPath: '/mobile/assets/$assetId'
+      preLoaderRoute: typeof MobileAssetsAssetIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ScanRoute: ScanRoute,
+  AssetsAssetIdRoute: AssetsAssetIdRoute,
+  MobileScanRoute: MobileScanRoute,
+  MobileAssetsAssetIdRoute: MobileAssetsAssetIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

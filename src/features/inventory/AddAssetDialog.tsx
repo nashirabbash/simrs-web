@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+import { CameraIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -30,12 +32,15 @@ import type { AssetCondition, NewAssetDraft } from './inventory.types'
 interface AddAssetDialogProps {
   open: boolean
   draft: NewAssetDraft
+  photoName: string | null
   error: string | null
+  isSubmitting: boolean
   onOpenChange: (open: boolean) => void
   onUpdateField: <K extends keyof NewAssetDraft>(
     field: K,
     value: NewAssetDraft[K],
   ) => void
+  onSelectPhoto: (file: File | null) => void
   onSubmit: () => void
 }
 
@@ -44,18 +49,24 @@ const conditionOptions: AssetCondition[] = ['B', 'RR', 'RB']
 export function AddAssetDialog({
   open,
   draft,
+  photoName,
   error,
+  isSubmitting,
   onOpenChange,
   onUpdateField,
+  onSelectPhoto,
   onSubmit,
 }: AddAssetDialogProps) {
+  const photoInputRef = useRef<HTMLInputElement | null>(null)
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>Tambah Unit Alat Kesehatan</DialogTitle>
           <DialogDescription>
-            Satu entri mewakili satu unit fisik. ID internal dibuat otomatis.
+            Satu entri mewakili satu unit fisik. Data dan foto langsung
+            tersimpan ke database PostgreSQL.
           </DialogDescription>
         </DialogHeader>
         <form
@@ -178,6 +189,33 @@ export function AddAssetDialog({
               </Select>
             </Field>
             <Field>
+              <FieldLabel>Foto Alat (Opsional)</FieldLabel>
+              <input
+                ref={photoInputRef}
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+                className="hidden"
+                onChange={(event) => {
+                  const picked = event.target.files?.[0] ?? null
+                  onSelectPhoto(picked)
+                }}
+              />
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-border bg-surface-subtle px-3 py-2">
+                <span className="truncate text-xs text-muted-foreground">
+                  {photoName ?? 'Belum ada foto dipilih'}
+                </span>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="xs"
+                  onClick={() => photoInputRef.current?.click()}
+                >
+                  <CameraIcon data-icon="inline-start" />
+                  Pilih / Ambil Foto
+                </Button>
+              </div>
+            </Field>
+            <Field>
               <FieldLabel htmlFor="asset-notes">Keterangan (Ket)</FieldLabel>
               <Textarea
                 id="asset-notes"
@@ -198,9 +236,10 @@ export function AddAssetDialog({
             </Button>
             <Button
               type="submit"
+              disabled={isSubmitting}
               className="bg-brand text-brand-foreground hover:bg-brand/90"
             >
-              Simpan Unit
+              {isSubmitting ? 'Menyimpan...' : 'Simpan Unit'}
             </Button>
           </DialogFooter>
         </form>

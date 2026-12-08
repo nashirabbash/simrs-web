@@ -1,11 +1,7 @@
-import { ChevronRightIcon, ImageOffIcon } from 'lucide-react'
+import { useRef } from 'react'
+import { CameraIcon, ChevronRightIcon, ImageOffIcon } from 'lucide-react'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { Badge } from '@/components/ui/badge'
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from '@/components/ui/collapsible'
+import { Button } from '@/components/ui/button'
 import {
   Dialog,
   DialogContent,
@@ -22,14 +18,17 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
+import { CertificateUploadSection } from './CertificateUploadSection'
 import { ConditionBadge } from './ConditionBadge'
 import { CONDITION_META, HOSPITAL_LOCATIONS } from './inventory.constants'
 import type { AssetCondition, MedicalAsset } from './inventory.types'
 
 interface AssetDetailDialogProps {
   asset: MedicalAsset | null
+  isUploadingPhoto: boolean
   onClose: () => void
-  onOpenQr: () => void
+  onOpenQr: (assetId: string) => void
+  onUploadPhoto: (assetId: string, file: File) => void
   onChangeCondition: (assetId: string, condition: AssetCondition) => void
   onChangeLocation: (assetId: string, location: string) => void
   onArchiveAsset: (assetId: string) => void
@@ -37,14 +36,24 @@ interface AssetDetailDialogProps {
 
 const conditionOptions: AssetCondition[] = ['B', 'RR', 'RB']
 
+function getPhotoActionLabel(uploading: boolean, hasPhoto: boolean): string {
+  if (uploading) return 'Menyimpan Foto...'
+  if (hasPhoto) return 'Ganti Foto Alat'
+  return 'Unggah Foto Alat'
+}
+
 export function AssetDetailDialog({
   asset,
+  isUploadingPhoto,
   onClose,
   onOpenQr,
+  onUploadPhoto,
   onChangeCondition,
   onChangeLocation,
   onArchiveAsset,
 }: AssetDetailDialogProps) {
+  const photoInputRef = useRef<HTMLInputElement | null>(null)
+
   return (
     <Dialog
       open={Boolean(asset)}
@@ -64,19 +73,42 @@ export function AssetDetailDialog({
               </DialogDescription>
             </DialogHeader>
 
-            <div className="flex justify-center py-2">
+            <div className="flex flex-col items-center gap-2.5 py-1">
               <Avatar className="size-32 rounded-3xl after:border-0">
                 {asset.photoUrl && (
                   <AvatarImage
                     src={asset.photoUrl}
                     alt={`Foto ${asset.assetName}`}
-                    className="rounded-3xl"
+                    className="rounded-3xl object-cover"
                   />
                 )}
                 <AvatarFallback className="rounded-3xl bg-surface-subtle text-muted-foreground">
                   <ImageOffIcon className="size-9" />
                 </AvatarFallback>
               </Avatar>
+              <input
+                ref={photoInputRef}
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+                className="hidden"
+                onChange={(event) => {
+                  const picked = event.target.files?.[0]
+                  if (picked) {
+                    onUploadPhoto(asset.assetId, picked)
+                    event.target.value = ''
+                  }
+                }}
+              />
+              <Button
+                type="button"
+                variant="outline"
+                size="xs"
+                disabled={isUploadingPhoto}
+                onClick={() => photoInputRef.current?.click()}
+              >
+                <CameraIcon data-icon="inline-start" />
+                {getPhotoActionLabel(isUploadingPhoto, Boolean(asset.photoUrl))}
+              </Button>
             </div>
 
             <div className="flex flex-col gap-3">
@@ -115,7 +147,7 @@ export function AssetDetailDialog({
                 <Separator className="bg-border/60" />
                 <button
                   type="button"
-                  onClick={onOpenQr}
+                  onClick={() => onOpenQr(asset.assetId)}
                   className="flex w-full items-center justify-between gap-4 py-3 text-left text-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   <span className="text-muted-foreground">QR Code</span>
@@ -166,7 +198,7 @@ export function AssetDetailDialog({
                 <div className="flex items-center justify-between gap-3 py-2 text-sm">
                   <span className="text-foreground">Tempat</span>
                   <Select
-                    value={asset.location}
+                    value={asset.location ?? ''}
                     onValueChange={(value) => {
                       if (value) onChangeLocation(asset.assetId, value)
                     }}
@@ -188,50 +220,12 @@ export function AssetDetailDialog({
                     </SelectContent>
                   </Select>
                 </div>
-
-                <Separator className="bg-border/60" />
-
-                <Collapsible>
-                  <CollapsibleTrigger className="group flex w-full items-center justify-between gap-3 py-3 text-left text-sm text-foreground transition-colors hover:text-foreground/80 focus-visible:outline-2 focus-visible:outline-ring">
-                    <span>Riwayat Sertifikat</span>
-                    <span className="flex items-center gap-1 text-muted-foreground">
-                      <span>{asset.certificates.length} dokumen</span>
-                      <ChevronRightIcon className="size-4 transition-transform group-data-panel-open:rotate-90" />
-                    </span>
-                  </CollapsibleTrigger>
-                  <CollapsibleContent className="pb-3">
-                    {asset.certificates.length === 0 ? (
-                      <p className="rounded-xl bg-background/70 px-3 py-2.5 text-xs text-muted-foreground">
-                        Belum ada sertifikat kalibrasi terkonfirmasi.
-                      </p>
-                    ) : (
-                      <ul className="flex flex-col gap-2">
-                        {asset.certificates.map((cert) => (
-                          <li
-                            key={cert.certificateId}
-                            className="flex flex-col gap-1 rounded-xl bg-background px-3 py-2.5 text-xs"
-                          >
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="font-mono font-medium text-foreground">
-                                {cert.certificateNumber}
-                              </span>
-                              <Badge variant="outline">
-                                {cert.statedResult}
-                              </Badge>
-                            </div>
-                            <span className="text-muted-foreground">
-                              {cert.issuer} · {cert.calibrationDate}
-                              {cert.nextCalibrationDate
-                                ? ` → ${cert.nextCalibrationDate}`
-                                : ''}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </CollapsibleContent>
-                </Collapsible>
               </div>
+
+              <CertificateUploadSection
+                assetId={asset.assetId}
+                certificates={asset.certificates}
+              />
 
               <button
                 type="button"

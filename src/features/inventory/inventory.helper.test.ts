@@ -1,9 +1,11 @@
 import { describe, expect, it } from '@jest/globals'
 import dummyAssets from '@/data/inventory-assets.json'
+import { parseScannedAssetId } from '@/lib/qr-utils'
 import {
-  archiveAsset,
   inventoryReducer,
-  submitNewAsset,
+  openQrForAsset,
+  resetDraftAfterSave,
+  setQrDialogOpen,
   updateDraftField,
 } from '@/store/inventory-slice'
 import { buildInventoryView } from './inventory.helper'
@@ -49,27 +51,38 @@ describe('buildInventoryView', () => {
   })
 })
 
+describe('parseScannedAssetId', () => {
+  it('extracts asset ID from mobile URL, legacy URL, relative path, and raw ID', () => {
+    expect(
+      parseScannedAssetId('https://junaraba.tech/mobile/assets/AST-0004'),
+    ).toBe('AST-0004')
+    expect(parseScannedAssetId('https://junaraba.tech/assets/AST-0004')).toBe(
+      'AST-0004',
+    )
+    expect(parseScannedAssetId('/mobile/assets/ast-0009')).toBe('AST-0009')
+    expect(parseScannedAssetId('/assets/ast-0009')).toBe('AST-0009')
+    expect(parseScannedAssetId('AST-0010')).toBe('AST-0010')
+    expect(parseScannedAssetId('https://example.com/other/123')).toBeNull()
+  })
+})
+
 describe('inventoryReducer', () => {
-  it('validates required location and adds a new unit with unique assetId', () => {
+  it('manages draft fields and QR target modal state', () => {
     let state = inventoryReducer(undefined, { type: 'init' })
     state = inventoryReducer(
       state,
       updateDraftField({ field: 'assetName', value: 'Infusion Pump' }),
     )
-    state = inventoryReducer(state, submitNewAsset())
-    expect(state.draftError).toContain('Tempat')
+    expect(state.draft.assetName).toBe('Infusion Pump')
 
-    state = inventoryReducer(
-      state,
-      updateDraftField({ field: 'location', value: 'ICU' }),
-    )
-    state = inventoryReducer(state, submitNewAsset())
-    expect(state.draftError).toBeNull()
-    expect(state.assets[0]?.assetId).toBe('AST-0011')
-    expect(state.assets[0]?.assetName).toBe('Infusion Pump')
+    state = inventoryReducer(state, openQrForAsset('AST-0001'))
+    expect(state.isQrDialogOpen).toBe(true)
+    expect(state.qrTargetAssetId).toBe('AST-0001')
 
-    state = inventoryReducer(state, archiveAsset('AST-0011'))
-    const view = buildInventoryView(state.assets, '', 'all', null, 'ascending')
-    expect(view.counts.total).toBe(10)
+    state = inventoryReducer(state, setQrDialogOpen(false))
+    expect(state.qrTargetAssetId).toBeNull()
+
+    state = inventoryReducer(state, resetDraftAfterSave())
+    expect(state.draft.assetName).toBe('')
   })
 })

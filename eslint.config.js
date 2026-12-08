@@ -34,6 +34,7 @@ export default [
   },
   {
     ignores: [
+      'public/**',
       'src/components/ui/**',
       'src/hooks/use-highlighted-code.ts',
       'src/hooks/use-mobile.ts',

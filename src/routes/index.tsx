@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { InventoryPage } from '@/features/inventory/InventoryPage'
+import { DesktopDashboardGate } from '@/features/inventory/DesktopDashboardGate'
 
 export const Route = createFileRoute('/')({ component: Home })
 
 function Home() {
-  return <InventoryPage />
+  return <DesktopDashboardGate />
 }

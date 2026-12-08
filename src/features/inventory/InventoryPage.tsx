@@ -1,7 +1,5 @@
-import { useMemo } from 'react'
-import { PlusIcon, SearchIcon, XIcon } from 'lucide-react'
-import { cn } from 'cn'
-import { Button } from '@/components/ui/button'
+import { useMemo, useRef } from 'react'
+import { SearchIcon, XIcon } from 'lucide-react'
 import {
   InputGroup,
   InputGroupAddon,
@@ -10,176 +8,166 @@ import {
 } from '@/components/ui/input-group'
 import { useAppDispatch, useAppSelector } from '@/store'
 import {
-  archiveAsset,
+  openQrForAsset,
+  resetDraftAfterSave,
   resetFilters,
   selectAsset,
   setActiveFilter,
   setAddDialogOpen,
+  setBulkQrDialogOpen,
+  setDraftError,
+  setDraftPhotoName,
   setQrDialogOpen,
   setSearchQuery,
-  submitNewAsset,
+  setStatusBanner,
   toggleSort,
-  updateAssetCondition,
-  updateAssetLocation,
   updateDraftField,
 } from '@/store/inventory-slice'
+import { setImportDialogOpen } from '@/store/workflow-slice'
 import { AddAssetDialog } from './AddAssetDialog'
 import { AssetDetailDialog } from './AssetDetailDialog'
 import { AssetQrDialog } from './AssetQrDialog'
+import { BulkQrDialog } from './BulkQrDialog'
+import { useAssetsQuery } from './hooks/useAssetsQuery'
+import { useCreateAssetMutation } from './hooks/useCreateAssetMutation'
+import { useUpdateAssetMutation } from './hooks/useUpdateAssetMutation'
+import { useUploadPhotoMutation } from './hooks/useUploadPhotoMutation'
+import { ImportExcelDialog } from './ImportExcelDialog'
 import { buildInventoryView } from './inventory.helper'
-import type { InventoryFilter } from './inventory.types'
+import { InventoryKpiGrid } from './InventoryKpiGrid'
 import { InventoryTable } from './InventoryTable'
-
-function BrandMark() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 36 36"
-      className="size-8 shrink-0"
-      fill="none"
-    >
-      <path
-        d="M8.5 18C8.5 12.75 12.75 8.5 18 8.5C21.55 8.5 24.64 10.45 26.27 13.34"
-        stroke="var(--status-good)"
-        strokeWidth="4.2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M27.5 18C27.5 23.25 23.25 27.5 18 27.5C14.45 27.5 11.36 25.55 9.73 22.66"
-        stroke="var(--brand)"
-        strokeWidth="4.2"
-        strokeLinecap="round"
-      />
-    </svg>
-  )
-}
+import { InventoryToolbar } from './InventoryToolbar'
 
 export function InventoryPage() {
   const dispatch = useAppDispatch()
-  const {
-    assets,
-    searchQuery,
-    activeFilter,
-    sortColumn,
-    sortDirection,
-    sortAnnouncement,
-    isAddDialogOpen,
-    isQrDialogOpen,
-    selectedAssetId,
-    draft,
-    draftError,
-  } = useAppSelector((state) => state.inventory)
+  const addPhotoRef = useRef<File | null>(null)
+  const inv = useAppSelector((state) => state.inventory)
+
+  const assetsQuery = useAssetsQuery()
+  const createMutation = useCreateAssetMutation()
+  const updateMutation = useUpdateAssetMutation()
+  const uploadPhotoMutation = useUploadPhotoMutation()
+  const assets = assetsQuery.data ?? []
 
   const view = useMemo(
     () =>
       buildInventoryView(
         assets,
-        searchQuery,
-        activeFilter,
-        sortColumn,
-        sortDirection,
+        inv.searchQuery,
+        inv.activeFilter,
+        inv.sortColumn,
+        inv.sortDirection,
       ),
-    [assets, searchQuery, activeFilter, sortColumn, sortDirection],
+    [
+      assets,
+      inv.searchQuery,
+      inv.activeFilter,
+      inv.sortColumn,
+      inv.sortDirection,
+    ],
   )
   const duplicateSet = useMemo(
     () => new Set(view.duplicateInventoryNumbers),
     [view.duplicateInventoryNumbers],
   )
-  const selectedAsset = useMemo(
-    () =>
-      assets.find(
-        (asset) =>
-          asset.assetId === selectedAssetId && asset.archivedAt === null,
-      ) ?? null,
-    [assets, selectedAssetId],
+  const selectedAsset =
+    assets.find((a) => a.assetId === inv.selectedAssetId && !a.archivedAt) ??
+    null
+  const targetQrId = inv.qrTargetAssetId ?? inv.selectedAssetId
+  const qrAsset =
+    assets.find((a) => a.assetId === targetQrId && !a.archivedAt) ?? null
+  const hasActiveFilters = Boolean(
+    inv.searchQuery.trim() || inv.activeFilter !== 'all' || inv.sortColumn,
   )
-  const hasActiveFilters =
-    Boolean(searchQuery.trim()) || activeFilter !== 'all' || Boolean(sortColumn)
 
-  const kpiItems: Array<[InventoryFilter, string, number, string]> = [
-    ['all', 'Total Unit', view.counts.total, 'text-foreground'],
-    ['B', 'Baik (B)', view.counts.good, 'text-status-good'],
-    ['RR', 'Rusak Ringan (RR)', view.counts.minorDamage, 'text-foreground'],
-    ['RB', 'Rusak Berat (RB)', view.counts.majorDamage, 'text-status-critical'],
-    [
-      'certified',
-      'Sertifikat Terdata',
-      view.counts.certified,
-      'text-foreground',
-    ],
-  ]
+  async function handleCreateSubmit() {
+    if (!inv.draft.assetName.trim()) {
+      dispatch(setDraftError('Nama barang wajib diisi.'))
+      return
+    }
+    if (!inv.draft.location.trim()) {
+      dispatch(setDraftError('Tempat wajib dipilih untuk entri manual baru.'))
+      return
+    }
+    try {
+      const created = await createMutation.mutateAsync({
+        draft: inv.draft,
+        photoFile: addPhotoRef.current,
+      })
+      addPhotoRef.current = null
+      dispatch(resetDraftAfterSave())
+      dispatch(
+        setStatusBanner(
+          `Unit ${created.assetId} (${created.assetName}) disimpan ke database.`,
+        ),
+      )
+    } catch (err) {
+      dispatch(
+        setDraftError(
+          err instanceof Error ? err.message : 'Gagal menyimpan unit baru.',
+        ),
+      )
+    }
+  }
+
+  const archiveById = (assetId: string) => {
+    void updateMutation.mutateAsync({ assetId, archived: true }).then(() => {
+      if (inv.selectedAssetId === assetId) dispatch(selectAsset(null))
+    })
+  }
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <div className="mx-auto flex w-full max-w-[1380px] flex-col gap-7 px-4 py-6 sm:px-6 sm:py-8">
-        <header className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <BrandMark />
-            <div className="flex flex-col">
-              <span className="text-sm font-semibold tracking-tight text-foreground">
-                RS Jiwa Menur
-              </span>
-              <span className="text-xs text-muted-foreground">
-                IPSRS · Inventaris Alkes
-              </span>
-            </div>
-          </div>
-          <Button
-            onClick={() => dispatch(setAddDialogOpen(true))}
-            className="h-10 rounded-xl bg-brand px-4.5 text-sm font-medium text-brand-foreground shadow-[0_8px_20px_-6px_color-mix(in_oklch,var(--brand)_65%,transparent)] hover:bg-brand/90"
-          >
-            <PlusIcon data-icon="inline-start" />
-            Tambah Alat
-          </Button>
-        </header>
+    <div className="min-h-screen bg-background pb-8 text-foreground">
+      <div className="mx-auto flex w-full max-w-[1380px] flex-col gap-6 px-6 py-8">
+        <InventoryToolbar
+          visibleCount={view.visibleAssets.length}
+          onOpenAdd={() => {
+            addPhotoRef.current = null
+            dispatch(setAddDialogOpen(true))
+          }}
+          onOpenImport={() => dispatch(setImportDialogOpen(true))}
+          onOpenBulkQr={() => dispatch(setBulkQrDialogOpen(true))}
+        />
 
-        <main className="flex flex-col gap-7">
-          <section className="flex flex-col gap-5">
-            <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-[26px]">
+        {inv.statusBanner && (
+          <div className="flex items-center justify-between gap-3 rounded-2xl border border-status-good/30 bg-status-good-surface px-4 py-3 text-xs font-medium">
+            <span>{inv.statusBanner}</span>
+            <button
+              type="button"
+              onClick={() => dispatch(setStatusBanner(null))}
+              className="font-semibold underline"
+            >
+              Tutup
+            </button>
+          </div>
+        )}
+
+        {assetsQuery.isError && (
+          <div className="rounded-2xl bg-destructive/10 px-4 py-3 text-xs font-medium text-destructive">
+            Gagal memuat database:{' '}
+            {assetsQuery.error instanceof Error
+              ? assetsQuery.error.message
+              : 'Koneksi bermasalah'}
+          </div>
+        )}
+
+        <main className="flex flex-col gap-6">
+          <section className="flex flex-col gap-4">
+            <h1 className="text-[26px] font-semibold tracking-tight">
               Inventaris Alat Kesehatan
             </h1>
-
-            <div
-              role="group"
-              aria-label="Ringkasan kondisi inventaris alat kesehatan"
-              className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5"
-            >
-              {kpiItems.map(([id, label, value, valueClassName]) => {
-                const isSelected = activeFilter === id
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() => dispatch(setActiveFilter(id))}
-                    className={cn(
-                      'flex flex-col gap-3 rounded-2xl bg-surface-subtle p-5 text-left transition-all hover:bg-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
-                      isSelected &&
-                        id !== 'all' &&
-                        'bg-background shadow-xs ring-2 ring-brand/45',
-                    )}
-                  >
-                    <span className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
-                      {label}
-                    </span>
-                    <span
-                      className={cn(
-                        'text-3xl font-semibold tracking-tight tabular-nums',
-                        valueClassName,
-                      )}
-                    >
-                      {value}
-                    </span>
-                  </button>
-                )
-              })}
-            </div>
+            <InventoryKpiGrid
+              counts={view.counts}
+              activeFilter={inv.activeFilter}
+              isLoading={assetsQuery.isLoading}
+              onSelectFilter={(filter) => dispatch(setActiveFilter(filter))}
+            />
           </section>
 
-          <section className="flex flex-col gap-4">
+          <section id="daftar-alkes" className="flex flex-col gap-4">
             <div className="flex items-center justify-between gap-4">
               <div className="flex items-center gap-2.5">
-                <h2 className="text-base font-semibold tracking-tight text-foreground">
+                <h2 className="text-base font-semibold tracking-tight">
                   Daftar Inventaris Alkes
                 </h2>
                 {hasActiveFilters && (
@@ -191,7 +179,7 @@ export function InventoryPage() {
               <button
                 type="button"
                 onClick={() => dispatch(resetFilters())}
-                className="text-xs font-semibold tracking-wider text-brand uppercase transition-opacity hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-ring"
+                className="text-xs font-semibold tracking-wider text-brand uppercase hover:underline"
               >
                 Lihat Semua
               </button>
@@ -203,14 +191,12 @@ export function InventoryPage() {
               </InputGroupAddon>
               <InputGroupInput
                 type="search"
-                value={searchQuery}
-                onChange={(event) =>
-                  dispatch(setSearchQuery(event.target.value))
-                }
-                placeholder="Cari nama barang, merk, model, no. seri, no. inventaris, atau tempat..."
+                value={inv.searchQuery}
+                onChange={(e) => dispatch(setSearchQuery(e.target.value))}
+                placeholder="Cari ID, nama alat, merk, no. seri, no. inventaris, atau ruangan..."
                 aria-label="Cari inventaris alat kesehatan"
               />
-              {searchQuery && (
+              {inv.searchQuery && (
                 <InputGroupAddon align="inline-end">
                   <InputGroupButton
                     size="icon-xs"
@@ -226,16 +212,17 @@ export function InventoryPage() {
             <InventoryTable
               assets={view.visibleAssets}
               duplicateInventoryNumbers={duplicateSet}
-              sortColumn={sortColumn}
-              sortDirection={sortDirection}
-              sortAnnouncement={sortAnnouncement}
+              sortColumn={inv.sortColumn}
+              sortDirection={inv.sortDirection}
+              sortAnnouncement={inv.sortAnnouncement}
               hasActiveFilters={hasActiveFilters}
               onToggleSort={(column) => dispatch(toggleSort(column))}
-              onSelectAsset={(assetId) => dispatch(selectAsset(assetId))}
-              onChangeCondition={(assetId, condition) =>
-                dispatch(updateAssetCondition({ assetId, condition }))
-              }
-              onArchiveAsset={(assetId) => dispatch(archiveAsset(assetId))}
+              onSelectAsset={(id) => dispatch(selectAsset(id))}
+              onOpenQr={(id) => dispatch(openQrForAsset(id))}
+              onChangeCondition={(assetId, condition) => {
+                void updateMutation.mutateAsync({ assetId, condition })
+              }}
+              onArchiveAsset={archiveById}
               onResetFilters={() => dispatch(resetFilters())}
             />
           </section>
@@ -243,34 +230,55 @@ export function InventoryPage() {
       </div>
 
       <AddAssetDialog
-        open={isAddDialogOpen}
-        draft={draft}
-        error={draftError}
-        onOpenChange={(open) => dispatch(setAddDialogOpen(open))}
+        open={inv.isAddDialogOpen}
+        draft={inv.draft}
+        photoName={inv.draftPhotoName}
+        error={inv.draftError}
+        isSubmitting={createMutation.isPending}
+        onOpenChange={(open) => {
+          if (!open) addPhotoRef.current = null
+          dispatch(setAddDialogOpen(open))
+        }}
         onUpdateField={(field, value) =>
           dispatch(updateDraftField({ field, value }))
         }
-        onSubmit={() => dispatch(submitNewAsset())}
+        onSelectPhoto={(file) => {
+          addPhotoRef.current = file
+          dispatch(setDraftPhotoName(file ? file.name : null))
+        }}
+        onSubmit={() => void handleCreateSubmit()}
       />
-
       <AssetDetailDialog
         asset={selectedAsset}
+        isUploadingPhoto={uploadPhotoMutation.isPending}
         onClose={() => dispatch(selectAsset(null))}
-        onOpenQr={() => dispatch(setQrDialogOpen(true))}
-        onChangeCondition={(assetId, condition) =>
-          dispatch(updateAssetCondition({ assetId, condition }))
-        }
-        onChangeLocation={(assetId, location) =>
-          dispatch(updateAssetLocation({ assetId, location }))
-        }
-        onArchiveAsset={(assetId) => dispatch(archiveAsset(assetId))}
+        onOpenQr={(id) => dispatch(openQrForAsset(id))}
+        onUploadPhoto={(assetId, file) => {
+          void uploadPhotoMutation
+            .mutateAsync({ assetId, file })
+            .then(() =>
+              dispatch(setStatusBanner('Foto unit berhasil diperbarui.')),
+            )
+        }}
+        onChangeCondition={(assetId, condition) => {
+          void updateMutation.mutateAsync({ assetId, condition })
+        }}
+        onChangeLocation={(assetId, location) => {
+          void updateMutation.mutateAsync({ assetId, location })
+        }}
+        onArchiveAsset={archiveById}
       />
-
       <AssetQrDialog
-        asset={selectedAsset}
-        open={isQrDialogOpen}
+        asset={qrAsset}
+        open={inv.isQrDialogOpen}
         onOpenChange={(open) => dispatch(setQrDialogOpen(open))}
       />
+      <BulkQrDialog
+        assets={view.visibleAssets}
+        open={inv.isBulkQrDialogOpen}
+        onOpenChange={(open) => dispatch(setBulkQrDialogOpen(open))}
+      />
+      <ImportExcelDialog />
     </div>
   )
 }

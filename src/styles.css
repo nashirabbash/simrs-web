@@ -195,3 +195,20 @@ body {
 .qr-sticker-sub {
   color: #4b5563;
 }
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .qr-print-area,
+  .qr-print-area * {
+    visibility: visible;
+  }
+  .qr-print-area {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    background: #ffffff;
+    padding: 12px;
+  }
+}

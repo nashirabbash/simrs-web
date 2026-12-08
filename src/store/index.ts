@@ -1,10 +1,12 @@
 import { configureStore } from '@reduxjs/toolkit'
 import { useDispatch, useSelector } from 'react-redux'
 import { inventoryReducer } from './inventory-slice'
+import { workflowReducer } from './workflow-slice'
 
 export const store = configureStore({
   reducer: {
     inventory: inventoryReducer,
+    workflow: workflowReducer,
   },
 })
 

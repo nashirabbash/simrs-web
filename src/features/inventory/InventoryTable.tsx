@@ -26,6 +26,7 @@ interface InventoryTableProps {
   hasActiveFilters: boolean
   onToggleSort: (column: SortColumn) => void
   onSelectAsset: (assetId: string) => void
+  onOpenQr: (assetId: string) => void
   onChangeCondition: (assetId: string, condition: AssetCondition) => void
   onArchiveAsset: (assetId: string) => void
   onResetFilters: () => void
@@ -98,6 +99,7 @@ export function InventoryTable({
   hasActiveFilters,
   onToggleSort,
   onSelectAsset,
+  onOpenQr,
   onChangeCondition,
   onArchiveAsset,
   onResetFilters,
@@ -142,7 +144,7 @@ export function InventoryTable({
         aria-labelledby={captionId}
         className="w-full overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
       >
-        <table className="inventory-table w-full min-w-[820px] border-separate border-spacing-0 text-sm">
+        <table className="inventory-table w-full min-w-[860px] border-separate border-spacing-0 text-sm">
           <caption id={captionId} className="sr-only">
             Daftar inventaris alat kesehatan RS Jiwa Menur
           </caption>
@@ -197,8 +199,11 @@ export function InventoryTable({
                 direction={sortDirection}
                 onToggle={onToggleSort}
               />
-              <th scope="col" className="h-11 w-10 border-b border-border px-2">
-                <span className="sr-only">Aksi</span>
+              <th
+                scope="col"
+                className="h-11 w-24 border-b border-border px-2 text-right text-[11px] font-semibold tracking-wider text-muted-foreground uppercase"
+              >
+                QR / Aksi
               </th>
             </tr>
           </thead>
@@ -212,6 +217,7 @@ export function InventoryTable({
                   duplicateInventoryNumbers.has(asset.inventoryNumber.trim())
                 }
                 onSelectAsset={onSelectAsset}
+                onOpenQr={onOpenQr}
                 onChangeCondition={onChangeCondition}
                 onArchiveAsset={onArchiveAsset}
               />

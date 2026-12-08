@@ -1,19 +1,13 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
-import dummyAssets from '@/data/inventory-assets.json'
 import type {
-  AssetCondition,
   InventoryFilter,
-  MedicalAsset,
   NewAssetDraft,
   SortColumn,
   SortDirection,
 } from '@/features/inventory/inventory.types'
 
-const initialAssets = dummyAssets as MedicalAsset[]
-
 interface InventoryState {
-  assets: MedicalAsset[]
   searchQuery: string
   activeFilter: InventoryFilter
   sortColumn: SortColumn | null
@@ -21,10 +15,13 @@ interface InventoryState {
   sortAnnouncement: string
   isAddDialogOpen: boolean
   isQrDialogOpen: boolean
+  isBulkQrDialogOpen: boolean
   selectedAssetId: string | null
+  qrTargetAssetId: string | null
   draft: NewAssetDraft
+  draftPhotoName: string | null
   draftError: string | null
-  nextSequence: number
+  statusBanner: string | null
 }
 
 const emptyDraft: NewAssetDraft = {
@@ -39,7 +36,6 @@ const emptyDraft: NewAssetDraft = {
 }
 
 const initialState: InventoryState = {
-  assets: initialAssets,
   searchQuery: '',
   activeFilter: 'all',
   sortColumn: null,
@@ -47,10 +43,13 @@ const initialState: InventoryState = {
   sortAnnouncement: '',
   isAddDialogOpen: false,
   isQrDialogOpen: false,
+  isBulkQrDialogOpen: false,
   selectedAssetId: null,
+  qrTargetAssetId: null,
   draft: emptyDraft,
+  draftPhotoName: null,
   draftError: null,
-  nextSequence: initialAssets.length + 1,
+  statusBanner: null,
 }
 
 const sortLabels: Record<SortColumn, string> = {
@@ -98,6 +97,7 @@ const inventorySlice = createSlice({
       state.isAddDialogOpen = action.payload
       if (!action.payload) {
         state.draftError = null
+        state.draftPhotoName = null
       }
     },
     updateDraftField<K extends keyof NewAssetDraft>(
@@ -107,82 +107,36 @@ const inventorySlice = createSlice({
       state.draft[action.payload.field] = action.payload.value
       state.draftError = null
     },
-    submitNewAsset(state) {
-      const assetName = state.draft.assetName.trim()
-      const location = state.draft.location.trim()
-      if (!assetName) {
-        state.draftError = 'Nama barang wajib diisi.'
-        return
-      }
-      if (!location) {
-        state.draftError = 'Tempat wajib dipilih untuk entri manual baru.'
-        return
-      }
-
-      const paddedId = String(state.nextSequence).padStart(4, '0')
-      const newAsset: MedicalAsset = {
-        assetId: `AST-${paddedId}`,
-        assetName,
-        brand: state.draft.brand.trim(),
-        model: state.draft.model.trim(),
-        serialNumber: state.draft.serialNumber.trim(),
-        condition: state.draft.condition,
-        inventoryNumber: state.draft.inventoryNumber.trim(),
-        photoUrl: null,
-        location,
-        notes: state.draft.notes.trim(),
-        archivedAt: null,
-        certificates: [],
-      }
-
-      state.assets.unshift(newAsset)
-      state.nextSequence += 1
+    setDraftPhotoName(state, action: PayloadAction<string | null>) {
+      state.draftPhotoName = action.payload
+    },
+    setDraftError(state, action: PayloadAction<string | null>) {
+      state.draftError = action.payload
+    },
+    resetDraftAfterSave(state) {
       state.draft = { ...emptyDraft }
+      state.draftPhotoName = null
       state.draftError = null
       state.isAddDialogOpen = false
     },
     selectAsset(state, action: PayloadAction<string | null>) {
       state.selectedAssetId = action.payload
-      if (!action.payload) {
-        state.isQrDialogOpen = false
-      }
+    },
+    openQrForAsset(state, action: PayloadAction<string>) {
+      state.qrTargetAssetId = action.payload
+      state.isQrDialogOpen = true
     },
     setQrDialogOpen(state, action: PayloadAction<boolean>) {
       state.isQrDialogOpen = action.payload
-    },
-    updateAssetCondition(
-      state,
-      action: PayloadAction<{ assetId: string; condition: AssetCondition }>,
-    ) {
-      const target = state.assets.find(
-        (asset) => asset.assetId === action.payload.assetId,
-      )
-      if (target) {
-        target.condition = action.payload.condition
+      if (!action.payload) {
+        state.qrTargetAssetId = null
       }
     },
-    updateAssetLocation(
-      state,
-      action: PayloadAction<{ assetId: string; location: string }>,
-    ) {
-      const target = state.assets.find(
-        (asset) => asset.assetId === action.payload.assetId,
-      )
-      if (target) {
-        target.location = action.payload.location
-      }
+    setBulkQrDialogOpen(state, action: PayloadAction<boolean>) {
+      state.isBulkQrDialogOpen = action.payload
     },
-    archiveAsset(state, action: PayloadAction<string>) {
-      const target = state.assets.find(
-        (asset) => asset.assetId === action.payload,
-      )
-      if (target) {
-        target.archivedAt = new Date().toISOString()
-      }
-      if (state.selectedAssetId === action.payload) {
-        state.selectedAssetId = null
-        state.isQrDialogOpen = false
-      }
+    setStatusBanner(state, action: PayloadAction<string | null>) {
+      state.statusBanner = action.payload
     },
   },
 })
@@ -194,12 +148,14 @@ export const {
   toggleSort,
   setAddDialogOpen,
   updateDraftField,
-  submitNewAsset,
+  setDraftPhotoName,
+  setDraftError,
+  resetDraftAfterSave,
   selectAsset,
+  openQrForAsset,
   setQrDialogOpen,
-  updateAssetCondition,
-  updateAssetLocation,
-  archiveAsset,
+  setBulkQrDialogOpen,
+  setStatusBanner,
 } = inventorySlice.actions
 
 export const inventoryReducer = inventorySlice.reducer
