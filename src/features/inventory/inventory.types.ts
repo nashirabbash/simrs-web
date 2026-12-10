@@ -69,6 +69,11 @@ export type ViewingDocument = {
   fileUrl: string | null
 }
 
+export interface DecodedQrImage {
+  assetId: string | null
+  error: string | null
+}
+
 export interface InventoryCounts {
   total: number
   good: number
