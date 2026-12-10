@@ -19,7 +19,7 @@ export function InventoryKpiGrid({
     ['B', 'Baik (B)', counts.good, 'text-status-good'],
     ['RR', 'Rusak Ringan (RR)', counts.minorDamage, 'text-foreground'],
     ['RB', 'Rusak Berat (RB)', counts.majorDamage, 'text-status-critical'],
-    ['certified', 'Sertifikat Terdata', counts.certified, 'text-foreground'],
+    ['certified', 'Dokumen Terdata', counts.certified, 'text-foreground'],
   ]
 
   return (

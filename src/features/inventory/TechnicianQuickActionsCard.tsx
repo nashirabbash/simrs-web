@@ -1,5 +1,4 @@
 import { ChevronRightIcon, FileTextIcon } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
 import {
   Collapsible,
   CollapsibleContent,
@@ -90,7 +89,7 @@ export function TechnicianQuickActionsCard({
 
       <Collapsible>
         <CollapsibleTrigger className="group flex min-h-12 w-full items-center justify-between gap-3 py-3 text-left text-sm text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-ring">
-          <span>Riwayat Sertifikat</span>
+          <span>Riwayat Dokumen</span>
           <span className="flex items-center gap-1 text-muted-foreground">
             <span>{asset.certificates.length} dokumen</span>
             <ChevronRightIcon className="size-4 transition-transform group-data-panel-open:rotate-90" />
@@ -99,7 +98,7 @@ export function TechnicianQuickActionsCard({
         <CollapsibleContent className="flex flex-col gap-3 pb-3.5">
           {asset.certificates.length === 0 ? (
             <p className="rounded-xl bg-background/80 px-3 py-2.5 text-xs text-muted-foreground">
-              Belum ada sertifikat kalibrasi terkonfirmasi.
+              Belum ada dokumen terkonfirmasi.
             </p>
           ) : (
             <ul className="flex flex-col gap-2">
@@ -112,7 +111,6 @@ export function TechnicianQuickActionsCard({
                     <span className="font-mono font-medium text-foreground">
                       {cert.certificateNumber}
                     </span>
-                    <Badge variant="outline">{cert.statedResult}</Badge>
                   </div>
                   <div className="flex items-center justify-between gap-2 text-muted-foreground">
                     <span>
@@ -126,7 +124,7 @@ export function TechnicianQuickActionsCard({
                       onClick={() =>
                         dispatch(
                           openDocument({
-                            title: `Sertifikat ${cert.certificateNumber}`,
+                            title: `Dokumen ${cert.certificateNumber}`,
                             fileUrl:
                               cert.fileUrl ??
                               `/api/certificates/${encodeURIComponent(cert.certificateId)}/file`,

@@ -1,6 +1,5 @@
 import { useRef } from 'react'
 import { FileTextIcon, PlusIcon, UploadIcon } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useAppDispatch, useAppSelector } from '@/store'
@@ -47,7 +46,7 @@ export function CertificateUploadSection({
       })
       pdfFileRef.current = null
       dispatch(setCertFormOpen(false))
-      dispatch(setStatusBanner('Sertifikat kalibrasi berhasil disimpan.'))
+      dispatch(setStatusBanner('Dokumen berhasil disimpan.'))
     } catch (err) {
       dispatch(
         setCertError(
@@ -61,7 +60,7 @@ export function CertificateUploadSection({
     <div className="flex flex-col gap-2.5">
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs font-semibold text-muted-foreground uppercase">
-          Sertifikat Kalibrasi ({certificates.length})
+          Dokumen ({certificates.length})
         </span>
         <Button
           type="button"
@@ -73,7 +72,7 @@ export function CertificateUploadSection({
           }}
         >
           <PlusIcon data-icon="inline-start" />
-          {isCertFormOpen ? 'Tutup Form' : 'Tambah Sertifikat'}
+          {isCertFormOpen ? 'Tutup Form' : 'Tambah Dokumen'}
         </Button>
       </div>
 
@@ -198,7 +197,7 @@ export function CertificateUploadSection({
 
       {certificates.length === 0 ? (
         <p className="rounded-xl bg-surface-subtle px-3.5 py-3 text-xs text-muted-foreground">
-          Belum ada sertifikat kalibrasi terdata pada unit ini.
+          Belum ada dokumen terdata pada unit ini.
         </p>
       ) : (
         <ul className="flex flex-col gap-2">
@@ -211,7 +210,6 @@ export function CertificateUploadSection({
                 <span className="font-mono font-medium text-foreground">
                   {cert.certificateNumber}
                 </span>
-                <Badge variant="outline">{cert.statedResult}</Badge>
               </div>
               <div className="flex items-center justify-between gap-2 text-muted-foreground">
                 <span>
@@ -225,7 +223,7 @@ export function CertificateUploadSection({
                   onClick={() =>
                     dispatch(
                       openDocument({
-                        title: `Sertifikat ${cert.certificateNumber}`,
+                        title: `Dokumen ${cert.certificateNumber}`,
                         fileUrl:
                           cert.fileUrl ??
                           `/api/certificates/${encodeURIComponent(cert.certificateId)}/file`,

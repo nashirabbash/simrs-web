@@ -45,7 +45,7 @@ export function DocumentViewerSheet() {
                 const text = frame.contentDocument?.body.textContent ?? ''
                 if (!text.startsWith('{"error"')) return
                 frame.srcdoc =
-                  '<p style="font: 14px system-ui; padding: 24px; color: #6b7280">Dokumen PDF belum tersedia untuk sertifikat ini. Unggah PDF lewat Tambah Sertifikat.</p>'
+                  '<p style="font: 14px system-ui; padding: 24px; color: #6b7280">Dokumen PDF belum tersedia. Unggah PDF lewat Tambah Dokumen.</p>'
               }}
             />
             <div className="shrink-0 border-t border-border/60 p-4">
