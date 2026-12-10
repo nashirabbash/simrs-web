@@ -137,7 +137,7 @@ export function InventoryTable({
       >
         <table className="inventory-table w-full min-w-[860px] border-separate border-spacing-0 text-sm">
           <caption id={captionId} className="sr-only">
-            Daftar inventaris alat kesehatan RS Jiwa Menur
+            Daftar inventaris alat kesehatan Junaraba
           </caption>
           <thead className="sticky top-0 z-10 bg-surface-subtle/90 backdrop-blur-xs">
             <tr>

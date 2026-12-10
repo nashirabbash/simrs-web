@@ -1,8 +1,8 @@
 {
   "id": "/mobile/scan",
-  "name": "IPSRS Mobile Scanner — RS Jiwa Menur",
+  "name": "IPSRS Mobile Scanner — Junaraba",
   "short_name": "IPSRS Scanner",
-  "description": "Aplikasi mobile pemindai QR Code dan detail unit alat kesehatan RS Jiwa Menur",
+  "description": "Aplikasi mobile pemindai QR Code dan detail unit alat kesehatan Junaraba",
   "lang": "id",
   "start_url": "/mobile/scan",
   "scope": "/",

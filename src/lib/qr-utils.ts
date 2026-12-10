@@ -97,7 +97,7 @@ export function downloadQrSticker(asset: MedicalAsset) {
   ctx.textBaseline = 'top'
   ctx.fillStyle = '#4b5563'
   ctx.font = '600 20px Inter, system-ui, sans-serif'
-  ctx.fillText('RS JIWA MENUR · IPSRS', width / 2, 52, 512)
+  ctx.fillText('JUNARABA · IPSRS', width / 2, 52, 512)
 
   const qrAreaSize = 420
   const cell = Math.floor(qrAreaSize / size)

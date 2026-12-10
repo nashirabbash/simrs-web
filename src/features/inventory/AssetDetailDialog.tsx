@@ -25,7 +25,7 @@ import {
 } from './inventory.constants'
 import type {
   AssetCondition,
-  DetailEditDraft,
+  AssetEditDraft,
   MedicalAsset,
 } from './inventory.types'
 import { AssetDetailEditActions } from './AssetDetailEditActions'
@@ -39,7 +39,7 @@ interface AssetDetailDialogProps {
   onUploadPhoto: (assetId: string, file: File) => void
   onChangeCondition: (assetId: string, condition: AssetCondition) => void
   onChangeLocation: (assetId: string, location: string) => void
-  edit: DetailEditDraft | null
+  edit: AssetEditDraft | null
   isSaving: boolean
   onStartEdit: () => void
   onEditChange: (field: 'assetName' | 'serialNumber', value: string) => void

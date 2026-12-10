@@ -7,9 +7,10 @@ import {
 } from '@/components/ui/collapsible'
 import { Separator } from '@/components/ui/separator'
 import { useAppDispatch } from '@/store'
-import { setStatusBanner } from '@/store/inventory-slice'
+import { openDocument, setStatusBanner } from '@/store/inventory-slice'
 import { CertificateUploadSection } from './CertificateUploadSection'
 import { useUpdateAssetMutation } from './hooks/useUpdateAssetMutation'
+import { DocumentViewerSheet } from './DocumentViewerSheet'
 import { CONDITION_META, HOSPITAL_LOCATIONS } from './inventory.constants'
 import type { AssetCondition, MedicalAsset } from './inventory.types'
 
@@ -120,17 +121,23 @@ export function TechnicianQuickActionsCard({
                         ? ` → ${cert.nextCalibrationDate}`
                         : ''}
                     </span>
-                    {cert.fileUrl && (
-                      <a
-                        href={cert.fileUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 font-medium text-brand"
-                      >
-                        <FileTextIcon className="size-3.5" />
-                        PDF
-                      </a>
-                    )}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        dispatch(
+                          openDocument({
+                            title: `Sertifikat ${cert.certificateNumber}`,
+                            fileUrl:
+                              cert.fileUrl ??
+                              `/api/certificates/${encodeURIComponent(cert.certificateId)}/file`,
+                          }),
+                        )
+                      }
+                      className="inline-flex items-center gap-1 font-medium text-brand"
+                    >
+                      <FileTextIcon className="size-3.5" />
+                      Lihat PDF
+                    </button>
                   </div>
                 </li>
               ))}
@@ -145,6 +152,7 @@ export function TechnicianQuickActionsCard({
           </div>
         </CollapsibleContent>
       </Collapsible>
+      <DocumentViewerSheet />
     </div>
   )
 }

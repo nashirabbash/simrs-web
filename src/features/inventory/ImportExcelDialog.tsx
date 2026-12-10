@@ -100,8 +100,8 @@ export function ImportExcelDialog() {
         <DialogHeader>
           <DialogTitle>Impor Inventaris dari Excel (.xlsx)</DialogTitle>
           <DialogDescription>
-            Unggah lembar Excel RS Jiwa Menur. Sistem menyarankan pemetaan
-            kolom, memvalidasi kondisi (B/RR/RB), dan mengekstrak foto tertanam.
+            Unggah lembar Excel Junaraba. Sistem menyarankan pemetaan kolom,
+            memvalidasi kondisi (B/RR/RB), dan mengekstrak foto tertanam.
           </DialogDescription>
         </DialogHeader>
 

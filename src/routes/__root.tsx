@@ -1,9 +1,8 @@
 import { QueryClientProvider } from '@tanstack/react-query'
 import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
-import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
-import { TanStackDevtools } from '@tanstack/react-devtools'
 import { Provider } from 'react-redux'
 import { useDeviceAccessMode, usePwaLifecycle } from '@/lib/device'
+import { Toaster } from '@/components/ui/toast'
 import { queryClient } from '@/lib/query-client'
 import { store } from '@/store'
 import appCss from '../styles.css?url'
@@ -19,7 +18,7 @@ export const Route = createRootRoute({
         content: 'width=device-width, initial-scale=1, viewport-fit=cover',
       },
       {
-        title: 'Inventaris Alat Kesehatan — RS Jiwa Menur',
+        title: 'Inventaris Alat Kesehatan — Junaraba',
       },
       {
         name: 'theme-color',
@@ -75,22 +74,11 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <body>
         <QueryClientProvider client={queryClient}>
           <Provider store={store}>
-            <AppRuntimeBootstrap>{children}</AppRuntimeBootstrap>
+            <Toaster>
+              <AppRuntimeBootstrap>{children}</AppRuntimeBootstrap>
+            </Toaster>
           </Provider>
         </QueryClientProvider>
-        {import.meta.env.DEV ? (
-          <TanStackDevtools
-            config={{
-              position: 'bottom-right',
-            }}
-            plugins={[
-              {
-                name: 'Tanstack Router',
-                render: <TanStackRouterDevtoolsPanel />,
-              },
-            ]}
-          />
-        ) : null}
         <Scripts />
       </body>
     </html>

@@ -38,6 +38,7 @@ import { buildInventoryView } from './inventory.helper'
 import { InventoryKpiGrid } from './InventoryKpiGrid'
 import { InventoryTable } from './InventoryTable'
 import { InventoryToolbar } from './InventoryToolbar'
+import { StatusBannerToast } from './StatusBannerToast'
 
 export function InventoryPage() {
   const dispatch = useAppDispatch()
@@ -120,6 +121,7 @@ export function InventoryPage() {
 
   return (
     <div className="min-h-screen bg-background pb-8 text-foreground">
+      <StatusBannerToast />
       <div className="mx-auto flex w-full max-w-[1380px] flex-col gap-6 px-6 py-8">
         <InventoryToolbar
           visibleCount={view.visibleAssets.length}
@@ -130,19 +132,6 @@ export function InventoryPage() {
           onOpenImport={() => dispatch(setImportDialogOpen(true))}
           onOpenBulkQr={() => dispatch(setBulkQrDialogOpen(true))}
         />
-
-        {inv.statusBanner && (
-          <div className="flex items-center justify-between gap-3 rounded-2xl border border-status-good/30 bg-status-good-surface px-4 py-3 text-xs font-medium">
-            <span>{inv.statusBanner}</span>
-            <button
-              type="button"
-              onClick={() => dispatch(setStatusBanner(null))}
-              className="font-semibold underline"
-            >
-              Tutup
-            </button>
-          </div>
-        )}
 
         {assetsQuery.isError && (
           <div className="rounded-2xl bg-destructive/10 px-4 py-3 text-xs font-medium text-destructive">

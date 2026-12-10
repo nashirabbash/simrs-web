@@ -4,7 +4,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useAppDispatch, useAppSelector } from '@/store'
-import { setStatusBanner } from '@/store/inventory-slice'
+import { openDocument, setStatusBanner } from '@/store/inventory-slice'
 import {
   setCertError,
   setCertFileName,
@@ -12,6 +12,7 @@ import {
   updateCertDraftField,
 } from '@/store/workflow-slice'
 import { useUploadCertificateMutation } from './hooks/useUploadCertificateMutation'
+import { DocumentViewerSheet } from './DocumentViewerSheet'
 import type { CalibrationCertificate } from './inventory.types'
 
 interface CertificateUploadSectionProps {
@@ -219,22 +220,29 @@ export function CertificateUploadSection({
                     ? ` → ${cert.nextCalibrationDate}`
                     : ''}
                 </span>
-                {cert.fileUrl && (
-                  <a
-                    href={cert.fileUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 font-medium text-brand hover:underline"
-                  >
-                    <FileTextIcon className="size-3.5" />
-                    PDF
-                  </a>
-                )}
+                <button
+                  type="button"
+                  onClick={() =>
+                    dispatch(
+                      openDocument({
+                        title: `Sertifikat ${cert.certificateNumber}`,
+                        fileUrl:
+                          cert.fileUrl ??
+                          `/api/certificates/${encodeURIComponent(cert.certificateId)}/file`,
+                      }),
+                    )
+                  }
+                  className="inline-flex items-center gap-1 font-medium text-brand hover:underline"
+                >
+                  <FileTextIcon className="size-3.5" />
+                  Lihat PDF
+                </button>
               </div>
             </li>
           ))}
         </ul>
       )}
+      <DocumentViewerSheet />
     </div>
   )
 }

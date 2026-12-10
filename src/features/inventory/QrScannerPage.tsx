@@ -55,7 +55,7 @@ export function QrScannerPage() {
       dispatch(
         setScannerState({
           status: 'error',
-          error: `QR "${raw.slice(0, 60)}" bukan QR inventaris RS Jiwa Menur.`,
+          error: `QR "${raw.slice(0, 60)}" bukan QR inventaris Junaraba.`,
         }),
       )
       return false
@@ -188,7 +188,7 @@ export function QrScannerPage() {
             <MobileBrandMark />
             <div className="flex flex-col">
               <span className="text-sm font-semibold tracking-tight">
-                RS Jiwa Menur
+                Junaraba
               </span>
               <span className="text-xs text-muted-foreground">
                 IPSRS · QR Code Scanner

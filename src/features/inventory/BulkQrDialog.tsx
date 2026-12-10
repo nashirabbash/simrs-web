@@ -53,7 +53,7 @@ export function BulkQrDialog({
                 className="qr-sticker flex flex-col items-center rounded-xl p-3 text-center break-inside-avoid"
               >
                 <span className="mb-1 text-[9px] font-semibold tracking-wider text-neutral-600 uppercase">
-                  RS Jiwa Menur · IPSRS
+                  Junaraba · IPSRS
                 </span>
                 <svg
                   role="img"

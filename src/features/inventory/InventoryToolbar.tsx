@@ -49,7 +49,7 @@ export function InventoryToolbar({
         <BrandMark />
         <div className="flex flex-col">
           <span className="text-sm font-semibold tracking-tight text-foreground">
-            RS Jiwa Menur
+            Junaraba
           </span>
           <span className="text-xs text-muted-foreground">
             IPSRS · Inventaris Alkes

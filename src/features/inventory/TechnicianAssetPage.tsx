@@ -1,20 +1,18 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import {
   AlertTriangleIcon,
   ArrowLeftIcon,
-  CameraIcon,
   CheckIcon,
-  ImageIcon,
-  ImageOffIcon,
   PencilIcon,
   ScanLineIcon,
   XIcon,
 } from 'lucide-react'
 import { Link, useNavigate } from '@tanstack/react-router'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
+import { AssetPhotoPicker } from './AssetPhotoPicker'
 import { Input } from '@/components/ui/input'
-import { useAppDispatch, useAppSelector } from '@/store'
+import { StatusBannerToast } from './StatusBannerToast'
+import { useAppDispatch } from '@/store'
 import { setStatusBanner } from '@/store/inventory-slice'
 import { ConditionBadge } from './ConditionBadge'
 import { useAssetDetailQuery } from './hooks/useAssetDetailQuery'
@@ -30,9 +28,6 @@ interface TechnicianAssetPageProps {
 export function TechnicianAssetPage({ assetId }: TechnicianAssetPageProps) {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
-  const cameraInputRef = useRef<HTMLInputElement | null>(null)
-  const galleryInputRef = useRef<HTMLInputElement | null>(null)
-  const { statusBanner } = useAppSelector((state) => state.inventory)
   const [isEditing, setIsEditing] = useState(false)
   const [nameDraft, setNameDraft] = useState('')
   const [serialDraft, setSerialDraft] = useState('')
@@ -108,7 +103,7 @@ export function TechnicianAssetPage({ assetId }: TechnicianAssetPageProps) {
         </h1>
         <p className="text-xs text-muted-foreground">
           Kode <span className="font-mono font-semibold">{assetId}</span> tidak
-          terdaftar sebagai unit aktif di RS Jiwa Menur.
+          terdaftar sebagai unit aktif di Junaraba.
         </p>
         <Link
           to="/mobile/scan"
@@ -123,6 +118,7 @@ export function TechnicianAssetPage({ assetId }: TechnicianAssetPageProps) {
 
   return (
     <div className="min-h-screen bg-background pt-[max(0.75rem,env(safe-area-inset-top))] pb-28 text-foreground">
+      <StatusBannerToast />
       <header className="sticky top-0 z-20 border-b border-border/60 bg-background/95 px-4 py-2.5 backdrop-blur-xs">
         <div className="mx-auto flex max-w-md items-center justify-between gap-2">
           <Link
@@ -139,19 +135,6 @@ export function TechnicianAssetPage({ assetId }: TechnicianAssetPageProps) {
       </header>
 
       <main className="mx-auto flex w-full max-w-md flex-col gap-5 px-4 pt-5">
-        {statusBanner && (
-          <div className="flex items-center justify-between gap-2 rounded-2xl bg-status-good-surface px-4 py-2.5 text-xs font-medium">
-            <span>{statusBanner}</span>
-            <button
-              type="button"
-              onClick={() => dispatch(setStatusBanner(null))}
-              className="text-[11px] font-semibold underline"
-            >
-              Tutup
-            </button>
-          </div>
-        )}
-
         <div className="flex w-full flex-col items-center gap-3 text-center">
           {isEditing ? (
             <Input
@@ -168,70 +151,12 @@ export function TechnicianAssetPage({ assetId }: TechnicianAssetPageProps) {
             </h1>
           )}
 
-          <Avatar className="size-32 rounded-3xl after:border-0">
-            {asset.photoUrl && (
-              <AvatarImage
-                src={asset.photoUrl}
-                alt={`Foto ${asset.assetName}`}
-                className="rounded-3xl object-cover"
-              />
-            )}
-            <AvatarFallback className="rounded-3xl bg-surface-subtle text-muted-foreground">
-              <ImageOffIcon className="size-9" />
-            </AvatarFallback>
-          </Avatar>
-
-          <input
-            ref={cameraInputRef}
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            capture="environment"
-            className="hidden"
-            onChange={(e) => {
-              const file = e.target.files?.[0]
-              if (file) {
-                void handlePhotoUpload(file)
-                e.target.value = ''
-              }
-            }}
+          <AssetPhotoPicker
+            assetName={asset.assetName}
+            photoUrl={asset.photoUrl}
+            isUploading={photoMutation.isPending}
+            onUpload={(file) => void handlePhotoUpload(file)}
           />
-          <input
-            ref={galleryInputRef}
-            type="file"
-            accept="image/jpeg,image/png,image/webp,image/gif"
-            className="hidden"
-            onChange={(e) => {
-              const file = e.target.files?.[0]
-              if (file) {
-                void handlePhotoUpload(file)
-                e.target.value = ''
-              }
-            }}
-          />
-          <div className="flex items-center justify-center gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              size="xs"
-              disabled={photoMutation.isPending}
-              onClick={() => cameraInputRef.current?.click()}
-              className="rounded-xl"
-            >
-              <CameraIcon data-icon="inline-start" />
-              {photoMutation.isPending ? 'Menyimpan...' : 'Kamera'}
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              size="xs"
-              disabled={photoMutation.isPending}
-              onClick={() => galleryInputRef.current?.click()}
-              className="rounded-xl"
-            >
-              <ImageIcon data-icon="inline-start" />
-              Galeri
-            </Button>
-          </div>
         </div>
 
         <div className="flex flex-col gap-3">

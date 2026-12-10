@@ -58,10 +58,15 @@ export interface NewCertificateDraft {
   statedResult: string
 }
 
-export interface DetailEditDraft {
+export interface AssetEditDraft {
   assetId: string
   assetName: string
   serialNumber: string
+}
+
+export type ViewingDocument = {
+  title: string
+  fileUrl: string | null
 }
 
 export interface InventoryCounts {
